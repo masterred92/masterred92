@@ -8,7 +8,9 @@ I'm Kenny, an independent developer building focused tools for World of Warcraft
 
 Explore 29 addons across class and combat, economy and crafting, and raid and quality-of-life tools.
 
-Addons are free on [Wago Addons](https://addons.wago.io) and [CurseForge](https://www.curseforge.com/members/masterred92/projects).
+Addons are free on [Wago Addons](https://addons.wago.io) and [CurseForge](https://www.curseforge.com/members/masterred/projects).
+
+Follow [@MasterRed92 on X](https://x.com/MasterRed92) for addon updates and development news.
 
 ## Featured projects
 
