@@ -1,0 +1,25 @@
+name: MasterRed Hub prototype checks
+on:
+  pull_request:
+    paths: ['engineering/prototypes/**', '.github/workflows/hub-prototype.yml']
+  push:
+    branches: [main]
+    paths: ['engineering/prototypes/**', '.github/workflows/hub-prototype.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: leafo/gh-actions-lua@v13.1.0
+        with:
+          luaVersion: "5.1.5"
+      - name: Syntax and launcher registry guard tests
+        run: |
+          luac -p engineering/prototypes/MasterRedHub/Registry.lua
+          luac -p engineering/prototypes/MasterRedHub/Hub.lua
+          lua engineering/prototypes/test_hub_registry.lua
