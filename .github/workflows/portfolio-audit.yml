@@ -1,0 +1,137 @@
+name: Portfolio compatibility audit
+# Read-only audit of public addon default branches. No releases or external writes.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/portfolio-audit.yml'
+      - 'engineering/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/portfolio-audit.yml'
+      - 'engineering/**'
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - group: class-counters
+            addons: 'HeatCheck OverloadBearing TotalEclipse NovaCharge SwingState LightSpeed'
+          - group: established-combat
+            addons: 'GaleCount ShadowCount ReckoningCheckoning BeastMode'
+          - group: frost
+            addons: 'FrostMageSuite HoldTheWeather EightSecondArgument ConeOfPlenty BarrierReef ShatterHappens WaterBill ScrollCall'
+          - group: economy
+            addons: 'DwarfExplorersBible NeutralFlip PriceLog MatTooltip GoldPerSpot'
+          - group: raid-utility
+            addons: 'QuestieJobsDone ParchmentBars GruntCount WipeAndWin BRBoss FloorIsLava'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Forever UI source (build 71139)
+        uses: actions/checkout@v7
+        with:
+          repository: Gethe/wow-ui-source
+          ref: d9c22e32cb240afb82bb2ecefbb78ef935333f59
+          path: wow-ui
+          sparse-checkout: Interface
+          persist-credentials: false
+      - name: Canonical shared library
+        uses: actions/checkout@v7
+        with:
+          repository: masterred92/wow-forever-addons
+          path: canonical
+          persist-credentials: false
+      - name: DBM host source
+        if: matrix.group == 'raid-utility'
+        uses: actions/checkout@v7
+        with:
+          repository: DeadlyBossMods/DeadlyBossMods
+          ref: d31d9d468f2c1b7c6cf384a3c1f8967c5ef145dd
+          path: hosts/DeadlyBossMods
+          persist-credentials: false
+      - name: BigWigs host source
+        if: matrix.group == 'raid-utility'
+        uses: actions/checkout@v7
+        with:
+          repository: BigWigsMods/BigWigs
+          ref: b26c01915ddb84db2a230b10321551e30ce6b0f4
+          path: hosts/BigWigs
+          persist-credentials: false
+      - name: Details host source
+        if: matrix.group == 'raid-utility'
+        uses: actions/checkout@v7
+        with:
+          repository: Tercioo/Details-Damage-Meter
+          ref: d1e8ad7226616b4a796eebc6ca3ed905ef410b64
+          path: hosts/Details-Damage-Meter
+          persist-credentials: false
+      - name: Questie host source
+        if: matrix.group == 'raid-utility'
+        uses: actions/checkout@v7
+        with:
+          repository: Questie/Questie
+          ref: 346e9576fbe9b20b00a98586681ecc089dbac273
+          path: hosts/Questie
+          persist-credentials: false
+      - uses: leafo/gh-actions-lua@v13.1.0
+        with:
+          luaVersion: "5.1.5"
+      - uses: leafo/gh-actions-luarocks@v6.1.1
+      - name: Install offline test dependencies
+        run: luarocks install luacheck && sudo apt-get install -y ripgrep
+      - name: Audit every repository in this group
+        shell: bash
+        env:
+          ADDONS: ${{ matrix.addons }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          root="$RUNNER_TEMP/masterred-addons"
+          mkdir -p "$root"
+          result=0
+          printf '| Addon | Commit | Tests | Shared library |\n|---|---|---|---|\n' >> "$GITHUB_STEP_SUMMARY"
+          for name in $ADDONS; do
+            dir="$root/$name"
+            echo "::group::$name"
+            if ! git clone --depth 1 "https://github.com/masterred92/$name.git" "$dir"; then
+              printf '| %s | unavailable | FAIL: clone | not tested |\n' "$name" >> "$GITHUB_STEP_SUMMARY"
+              result=1
+              echo "::endgroup::"
+              continue
+            fi
+            sha="$(git -C "$dir" rev-parse HEAD)"
+            drift="not applicable"
+            if [ -f "$dir/tools/check_lib.sh" ]; then
+              if (cd "$dir" && sh tools/check_lib.sh "$GITHUB_WORKSPACE/canonical"); then drift="PASS"; else drift="FAIL"; result=1; fi
+            fi
+            if [ "$GROUP" = raid-utility ]; then
+              if (cd "$dir" && sh tests/run.sh "$GITHUB_WORKSPACE/wow-ui" "$GITHUB_WORKSPACE/hosts"); then tests="PASS"; else tests="FAIL"; result=1; fi
+            else
+              if (cd "$dir" && sh tests/run.sh "$GITHUB_WORKSPACE/wow-ui"); then tests="PASS"; else tests="FAIL"; result=1; fi
+            fi
+            printf '| %s | `%s` | %s | %s |\n' "$name" "$sha" "$tests" "$drift" >> "$GITHUB_STEP_SUMMARY"
+            echo "::endgroup::"
+          done
+          if [ "$GROUP" = class-counters ]; then
+            for file in Engine.lua Frame.lua; do
+              if [ ! -f "$root/HeatCheck/$file" ]; then result=1; continue; fi
+              for name in $ADDONS; do
+                if ! cmp -s "$root/HeatCheck/$file" "$root/$name/$file"; then
+                  echo "::error::$name diverges from HeatCheck: $file"
+                  result=1
+                fi
+              done
+            done
+          fi
+          exit "$result"

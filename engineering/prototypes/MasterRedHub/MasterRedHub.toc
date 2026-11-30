@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: MasterRed Hub (development prototype)
+## Notes: Optional launcher for installed MasterRed addons. Not a released addon.
+## Author: MasterRed
+## Version: 0.1.0-dev
+Registry.lua
+Hub.lua
