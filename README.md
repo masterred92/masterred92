@@ -1,8 +1,21 @@
-# Kenny
+# MasterRed
 
-World of Warcraft: Forever addon developer. I also publish open-source tooling and GBA decompilation study guides.
+[![MasterRed](https://img.shields.io/badge/MasterRed-Play%20smarter%20%7C%20Know%20more-DB353A?labelColor=141416)](https://github.com/masterred92) ![WoW: Forever](https://img.shields.io/badge/WoW%3A%20Forever-Interface%2016001-C8A165?labelColor=141416) ![Independent developer](https://img.shields.io/badge/Independent-Developer-E7E7EA?labelColor=141416)
+
+**Play smarter. Know more.**
+
+I'm Kenny, an independent developer building focused tools for World of Warcraft: Forever. I also publish open-source tooling and GBA decompilation study guides.
+
+Explore 29 addons across class and combat, economy and crafting, and raid and quality-of-life tools.
 
 Addons are free on [Wago Addons](https://addons.wago.io) and [CurseForge](https://www.curseforge.com/members/masterred92/projects).
+
+## Featured projects
+
+- [Frost Mage Suite](https://github.com/masterred92/FrostMageSuite): seven configurable Frost Mage utilities.
+- [Gale Count](https://github.com/masterred92/GaleCount): Windfury tracking and post-combat damage statistics.
+- [Shadow Count](https://github.com/masterred92/ShadowCount): Nightfall and instant Shadow Bolt tracking.
+- [Dwarf Explorer's Bible](https://github.com/masterred92/DwarfExplorersBible): material exploration, crafting chains and auction price information.
 
 ## WoW: Forever — Economy & Crafting
 
@@ -37,7 +50,7 @@ Addons are free on [Wago Addons](https://addons.wago.io) and [CurseForge](https:
 | [Total Eclipse](https://github.com/masterred92/TotalEclipse) | Eclipse counter for Balance Druids: fast Starfires, wasted charges, Starfire share. | [CurseForge](https://www.curseforge.com/wow/addons/total-eclipse) · [Wago](https://addons.wago.io/addons/totaleclipse) |
 | [Nova Charge](https://github.com/masterred92/NovaCharge) | Searing Light counter for Holy Priests: free Holy Novas used, lost, and their share. | [CurseForge](https://www.curseforge.com/wow/addons/nova-charge) · [Wago](https://addons.wago.io/addons/novacharge) |
 | [Swing State](https://github.com/masterred92/SwingState) | Weaponmaster counter for Arms Warriors: extra swings, chains, per-weapon tally. | [CurseForge](https://www.curseforge.com/wow/addons/swing-state) · [Wago](https://addons.wago.io/addons/swingstate) |
-| [Light Speed](https://github.com/masterred92/LightSpeed) | Infusion of Light counter for Holy Paladins: fast Holy Lights, lost Infusions, share. | [CurseForge](https://www.curseforge.com/wow/addons/speed-of-light) · [Wago](https://addons.wago.io/addons/lightspeed) |
+| [Speed of Light](https://github.com/masterred92/LightSpeed) | Infusion of Light counter for Holy Paladins: fast Holy Lights, lost Infusions, share. | [CurseForge](https://www.curseforge.com/wow/addons/speed-of-light) · [Wago](https://addons.wago.io/addons/lightspeed) |
 
 ## WoW: Forever — Raid, Dungeon & Social
 
