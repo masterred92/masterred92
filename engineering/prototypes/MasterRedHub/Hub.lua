@@ -1,4 +1,4 @@
--- Development prototype. No polling, no direct setting mutations, no gameplay actions. Explicit launcher clicks may change addon visibility.
+-- Development prototype. No polling, no direct SavedVariables writes, no gameplay actions. Explicit launcher clicks may change addon visibility.
 local _, ns = ...
 local R = ns.Registry
 local frame, page, rows = nil, 1, {}
@@ -50,7 +50,7 @@ local function refresh()
 end
 local function build()
   frame = CreateFrame("Frame", "MasterRedHubFrame", UIParent, "BackdropTemplate")
-  frame:SetSize(540, 582); frame:SetPoint("CENTER")
+  frame:SetSize(540, 620); frame:SetPoint("CENTER")
   frame:SetFrameStrata("DIALOG"); frame:SetClampedToScreen(true)
   frame:SetMovable(true); frame:EnableMouse(true); frame:RegisterForDrag("LeftButton")
   frame:SetScript("OnDragStart", function(self) if not combat() then self:StartMoving() end end)
@@ -98,6 +98,15 @@ local function build()
   frame.previous = button(frame, "Previous", 96, 16, -534, function() if not combat() then page = page - 1; refresh() end end)
   frame.next = button(frame, "Next", 96, 124, -534, function() if not combat() then page = page + 1; refresh() end end)
   button(frame, "Refresh", 96, 232, -534, refresh)
+  local presetButtons = { { "Compact", "compact" }, { "Standard", "standard" }, { "Large", "large" } }
+  for i, entry in ipairs(presetButtons) do
+    local preset = entry[2]
+    button(frame, entry[1], 96, 16 + (i - 1) * 108, -568, function()
+      local _, message = R.ApplyScale(preset, loaded, combat, SlashCmdList)
+      frame.status:SetText(message)
+    end)
+  end
+  label(frame, "GameFontHighlightSmall", 344, -574):SetText("Class counter scale")
   if UISpecialFrames then table.insert(UISpecialFrames, "MasterRedHubFrame") end
   frame:RegisterEvent("ADDON_LOADED"); frame:RegisterEvent("PLAYER_REGEN_ENABLED")
   frame:SetScript("OnEvent", function(self) if self:IsShown() then refresh() end end)
