@@ -1,4 +1,4 @@
--- Optional, read-only directory of the 29 published addons. No SavedVariables or auto-load.
+-- Optional directory and explicit scale preset dispatcher. No direct SavedVariables access or auto-load.
 local _, ns = ...
 local R = {}
 ns.Registry = R
@@ -72,5 +72,37 @@ function R.Open(id, isLoaded, inCombat, handlers)
   if type(handler) ~= "function" then return false, "Addon launcher is unavailable." end
   local called = pcall(handler, e[6])
   if not called then return false, "Addon launcher returned an error." end
-  return true, "Opened " .. e[2] .. "."
+  return true, "Launcher invoked for " .. e[2] .. "."
+end
+
+-- Verified idempotent scale commands, not arbitrary slash commands. Opt-in, no automatic profile application.
+local scaleHandlers = {
+  GaleCount = "KENNYGALECOUNT", ShadowCount = "KENNYSHADOWCOUNT",
+  ReckoningCheckoning = "KENNYRECKONINGCHECKONING", BeastMode = "KENNYBEASTMODE",
+  HeatCheck = "KENNYHEATCHECK", OverloadBearing = "KENNYOVERLOADBEARING",
+  TotalEclipse = "KENNYTOTALECLIPSE", NovaCharge = "KENNYNOVACHARGE",
+  SwingState = "KENNYSWINGSTATE", LightSpeed = "KENNYLIGHTSPEED",
+}
+local presets = { compact = "scale 0.8", standard = "scale 1", large = "scale 1.25" }
+
+function R.ApplyScale(preset, isLoaded, inCombat, handlers)
+  local command = presets[preset]
+  if not command then return nil, "Unknown preset." end
+  local ok, combat = pcall(inCombat)
+  if not ok or combat ~= false then return nil, "Unavailable during combat." end
+  local report = { invoked = 0, skipped = 0, failed = 0 }
+  for _, e in ipairs(R.entries) do
+    local key = scaleHandlers[e[1]]
+    if key then
+      local checked, active = pcall(isLoaded, e[1])
+      local handler = handlers[key]
+      if checked and active == true and type(handler) == "function" then
+        local safe, nowCombat = pcall(inCombat)
+        if not safe or nowCombat ~= false then report.skipped = report.skipped + 1
+        elseif pcall(handler, command) then report.invoked = report.invoked + 1
+        else report.failed = report.failed + 1 end
+      else report.skipped = report.skipped + 1 end
+    end
+  end
+  return report, ("%s scale: %d invoked, %d unavailable, %d errors."):format(preset, report.invoked, report.skipped, report.failed)
 end
