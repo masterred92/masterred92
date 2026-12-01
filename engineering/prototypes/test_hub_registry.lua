@@ -32,3 +32,14 @@ assert(#R.Filter(rows, "heat", "Economy", false) == 0)
 assert(#R.Filter(rows, "[", "All", false) == 0)
 assert(#R.Filter(rows, "/frost water debug", "Frost", false) == 1)
 print("MasterRed Hub discovery filters passed")
+
+local applied = {}
+local scale = { KENNYHEATCHECK = function(arg) applied[#applied + 1] = arg end,
+  KENNYGALECOUNT = function() error("unloaded must not be called") end }
+local result = R.ApplyScale("compact", loaded, idle, scale)
+assert(result.invoked == 1 and result.skipped == 9 and result.failed == 0 and applied[1] == "scale 0.8")
+assert(R.ApplyScale("arbitrary", loaded, idle, scale) == nil)
+assert(R.ApplyScale("large", loaded, function() return true end, scale) == nil and #applied == 1)
+local failed = R.ApplyScale("standard", loaded, idle, { KENNYHEATCHECK = function() error("handler failed") end })
+assert(failed.failed == 1 and failed.invoked == 0)
+print("MasterRed Hub scale presets passed")
