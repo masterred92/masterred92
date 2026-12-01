@@ -22,3 +22,13 @@ assert(R.Open("HeatCheck", loaded, function() error("missing") end, handlers) ==
 assert(R.Open("WaterBill", loaded, idle, handlers) == false)
 assert(R.Open("unknown", loaded, idle, handlers) == false)
 print("MasterRed Hub registry: 29 unique entries; dispatch guards passed")
+
+-- Search is literal, case-insensitive and combines category and loaded status.
+assert(#R.Filter(rows, "", "All", false) == 29)
+assert(#R.Filter(rows, "", "Economy", false) == 5)
+assert(#R.Filter(rows, "", "All", true) == 1)
+assert(#R.Filter(rows, "HEAT", "Combat", true) == 1)
+assert(#R.Filter(rows, "heat", "Economy", false) == 0)
+assert(#R.Filter(rows, "[", "All", false) == 0)
+assert(#R.Filter(rows, "/frost water debug", "Frost", false) == 1)
+print("MasterRed Hub discovery filters passed")

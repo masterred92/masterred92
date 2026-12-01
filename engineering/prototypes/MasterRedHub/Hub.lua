@@ -1,8 +1,10 @@
--- Development prototype. No polling, no setting mutations, no gameplay actions.
+-- Development prototype. No polling, no direct setting mutations, no gameplay actions. Explicit launcher clicks may change addon visibility.
 local _, ns = ...
 local R = ns.Registry
 local frame, page, rows = nil, 1, {}
 local PAGE_SIZE = 9
+local query, groupIndex, loadedOnly = "", 1, false
+local groups = { "All", "Combat", "Frost", "Economy", "Raid & utility" }
 local function loaded(id)
   if not (C_AddOns and C_AddOns.IsAddOnLoaded) then return false end
   local active = C_AddOns.IsAddOnLoaded(id)
@@ -30,9 +32,10 @@ local function refresh()
   local all = R.Rows(loaded, SlashCmdList)
   local total = 0
   for _, entry in ipairs(all) do if entry.loaded then total = total + 1 end end
-  local pages = math.ceil(#all / PAGE_SIZE)
+  all = R.Filter(all, query, groups[groupIndex], loadedOnly)
+  local pages = math.max(1, math.ceil(#all / PAGE_SIZE))
   page = math.max(1, math.min(pages, page))
-  frame.summary:SetText(("%d of %d loaded | Page %d of %d"):format(total, #all, page, pages))
+  frame.summary:SetText(("%d of %d loaded | %d matches | Page %d of %d"):format(total, #R.entries, #all, page, pages))
   for i, row in ipairs(rows) do
     local e = all[(page - 1) * PAGE_SIZE + i]
     row.entry = e
@@ -47,7 +50,7 @@ local function refresh()
 end
 local function build()
   frame = CreateFrame("Frame", "MasterRedHubFrame", UIParent, "BackdropTemplate")
-  frame:SetSize(540, 540); frame:SetPoint("CENTER")
+  frame:SetSize(540, 582); frame:SetPoint("CENTER")
   frame:SetFrameStrata("DIALOG"); frame:SetClampedToScreen(true)
   frame:SetMovable(true); frame:EnableMouse(true); frame:RegisterForDrag("LeftButton")
   frame:SetScript("OnDragStart", function(self) if not combat() then self:StartMoving() end end)
@@ -60,8 +63,26 @@ local function build()
   frame.summary = label(frame, "GameFontHighlightSmall", 16, -38)
   local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
   close:SetPoint("TOPRIGHT", -4, -4)
+  local search = CreateFrame("EditBox", nil, frame, "InputBoxTemplate")
+  search:SetSize(224, 24); search:SetPoint("TOPLEFT", 20, -62)
+  search:SetAutoFocus(false); search:SetMaxLetters(100)
+  search:SetScript("OnTextChanged", function(self)
+    query = self:GetText() or ""; page = 1; refresh()
+  end)
+  search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+  search:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+  button(frame, "All", 116, 254, -62, function(self)
+    if combat() then return end
+    groupIndex = groupIndex % #groups + 1; page = 1
+    self:SetText(groups[groupIndex]); refresh()
+  end)
+  button(frame, "All statuses", 140, 380, -62, function(self)
+    if combat() then return end
+    loadedOnly = not loadedOnly; page = 1
+    self:SetText(loadedOnly and "Loaded only" or "All statuses"); refresh()
+  end)
   for i = 1, PAGE_SIZE do
-    local y = -64 - (i - 1) * 43
+    local y = -106 - (i - 1) * 43
     local row = { name = label(frame, "GameFontNormal", 16, y), hint = label(frame, "GameFontHighlightSmall", 16, y - 17) }
     row.open = button(frame, "Open", 74, 448, y - 3, function()
       if row.entry then
@@ -72,11 +93,11 @@ local function build()
     end)
     rows[i] = row
   end
-  frame.status = label(frame, "GameFontHighlightSmall", 16, -455)
-  frame.status:SetText("Open uses the addon's existing controls; no settings are changed here.")
-  frame.previous = button(frame, "Previous", 96, 16, -492, function() if not combat() then page = page - 1; refresh() end end)
-  frame.next = button(frame, "Next", 96, 124, -492, function() if not combat() then page = page + 1; refresh() end end)
-  button(frame, "Refresh", 96, 232, -492, refresh)
+  frame.status = label(frame, "GameFontHighlightSmall", 16, -497)
+  frame.status:SetText("Search by name or command. Open uses the addon's own controls.")
+  frame.previous = button(frame, "Previous", 96, 16, -534, function() if not combat() then page = page - 1; refresh() end end)
+  frame.next = button(frame, "Next", 96, 124, -534, function() if not combat() then page = page + 1; refresh() end end)
+  button(frame, "Refresh", 96, 232, -534, refresh)
   if UISpecialFrames then table.insert(UISpecialFrames, "MasterRedHubFrame") end
   frame:RegisterEvent("ADDON_LOADED"); frame:RegisterEvent("PLAYER_REGEN_ENABLED")
   frame:SetScript("OnEvent", function(self) if self:IsShown() then refresh() end end)

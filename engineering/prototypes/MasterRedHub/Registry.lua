@@ -6,8 +6,8 @@ ns.Registry = R
 R.entries = {
   {"GaleCount", "Gale Count", "Combat", "/gale menu", "KENNYGALECOUNT", "menu"},
   {"ShadowCount", "Shadow Count", "Combat", "/shc menu", "KENNYSHADOWCOUNT", "menu"},
-  {"ReckoningCheckoning", "Reckoning Checkoning", "Combat"},
-  {"BeastMode", "Beast Mode", "Combat"},
+  {"ReckoningCheckoning", "Reckoning Checkoning", "Combat", "/reck debug"},
+  {"BeastMode", "Beast Mode", "Combat", "/bmode debug"},
   {"HeatCheck", "Heat Check", "Combat", "/heat menu", "KENNYHEATCHECK", "menu"},
   {"OverloadBearing", "Overload Bearing", "Combat", "/olb menu", "KENNYOVERLOADBEARING", "menu"},
   {"TotalEclipse", "Total Eclipse", "Combat", "/eclipse menu", "KENNYTOTALECLIPSE", "menu"},
@@ -15,17 +15,17 @@ R.entries = {
   {"SwingState", "Swing State", "Combat", "/swst menu", "KENNYSWINGSTATE", "menu"},
   {"LightSpeed", "Speed of Light", "Combat", "/lspeed menu", "KENNYLIGHTSPEED", "menu"},
   {"FrostMageSuite", "Frost Mage Suite", "Frost", "/frost", "FROSTSUITE", ""},
-  {"HoldTheWeather", "Hold the Weather", "Frost", "/frost"},
-  {"EightSecondArgument", "Eight Second Argument", "Frost", "/frost"},
-  {"ConeOfPlenty", "Cone of Plenty", "Frost", "/frost"},
-  {"BarrierReef", "Barrier Reef", "Frost", "/frost"},
-  {"ShatterHappens", "Shatter Happens", "Frost", "/frost"},
-  {"WaterBill", "Water Bill", "Frost", "/frost"},
-  {"ScrollCall", "Scroll Call", "Frost", "/frost"},
+  {"HoldTheWeather", "Hold the Weather", "Frost", "/frost weather debug"},
+  {"EightSecondArgument", "Eight Second Argument", "Frost", "/frost lance debug"},
+  {"ConeOfPlenty", "Cone of Plenty", "Frost", "/frost cone debug"},
+  {"BarrierReef", "Barrier Reef", "Frost", "/frost reef debug"},
+  {"ShatterHappens", "Shatter Happens", "Frost", "/frost shatter debug"},
+  {"WaterBill", "Water Bill", "Frost", "/frost water debug"},
+  {"ScrollCall", "Scroll Call", "Frost", "/frost scroll debug"},
   {"DwarfExplorersBible", "Dwarf Explorer's Bible", "Economy", "/deb", "KENNYDWARFEXPLORERSBIBLE", ""},
   {"NeutralFlip", "NeutralFlip", "Economy", "/nflip", "KENNYNEUTRALFLIP", "list"},
-  {"PriceLog", "PriceLog", "Economy", "/pricelog"},
-  {"MatTooltip", "MatTooltip", "Economy", "/mattip"},
+  {"PriceLog", "PriceLog", "Economy", "/pricelog debug"},
+  {"MatTooltip", "MatTooltip", "Economy", "/mattip debug"},
   {"GoldPerSpot", "GoldPerSpot", "Economy", "/goldspot show", "KENNYGOLDPERSPOT", "show"},
   {"QuestieJobsDone", "Questie: Job's Done", "Raid & utility", "/jd"},
   {"ParchmentBars", "Parchment Bars", "Raid & utility", "/parchment"},
@@ -44,6 +44,18 @@ function R.Rows(isLoaded, handlers)
     loaded = ok and loaded == true
     out[#out + 1] = { id = e[1], name = e[2], group = e[3], hint = e[4],
       loaded = loaded, canOpen = loaded and e[5] ~= nil and type(handlers[e[5]]) == "function" }
+  end
+  return out
+end
+
+-- Filters operate on the existing directory; they never enable or load an addon.
+function R.Filter(rows, query, group, loadedOnly)
+  local out = {}
+  query = type(query) == "string" and query:lower():sub(1, 100) or ""
+  for _, row in ipairs(rows) do
+    local searchable = (row.name .. " " .. row.id .. " " .. (row.hint or "") .. " " .. row.group):lower()
+    if (not loadedOnly or row.loaded) and (not group or group == "All" or row.group == group)
+      and searchable:find(query, 1, true) then out[#out + 1] = row end
   end
   return out
 end
