@@ -6,7 +6,7 @@
 
 I'm Kenny, an independent developer building focused tools for World of Warcraft: Forever. I also publish open-source tooling and GBA decompilation study guides.
 
-Explore 29 addons across class and combat, economy and crafting, and raid and quality-of-life tools.
+Explore 31 addons across class and combat, economy and crafting, and raid and quality-of-life tools.
 
 Addons are free on [Wago Addons](https://addons.wago.io) and [CurseForge](https://www.curseforge.com/members/masterred/projects).
 
@@ -64,6 +64,8 @@ Follow [@MasterRed92 on X](https://x.com/MasterRed92) for addon updates and deve
 | [Wipe & Win Lines](https://github.com/masterred92/WipeAndWin) | Vanilla victory and wipe lines for DBM's sound lists and LibSharedMedia. | [CurseForge](https://www.curseforge.com/projects/1835482) · [Wago](https://addons.wago.io/addons/wipe-and-win) |
 | [BRBoss](https://github.com/masterred92/BRBoss) | When a raid break timer ends, a vanilla boss calls you back. Works with DBM, BigWigs, and the Blizzard countdown. | [CurseForge](https://www.curseforge.com/wow/addons/brboss) · [Wago](https://addons.wago.io/addons/brboss) |
 | [Floor is Lava](https://github.com/masterred92/FloorIsLava) | A Details! board of who took the most avoidable damage, with a season tally. | [CurseForge](https://www.curseforge.com/wow/addons/floor-is-lava) · [Wago](https://addons.wago.io/addons/floorislava) |
+| [Party Awards](https://github.com/masterred92/PartyAwards) | Beta: turns dungeon runs into an awards ceremony, with combat highlights, trophies and a persistent journal. | [CurseForge](https://www.curseforge.com/wow/addons/party-awards) |
+| [World of Whatever](https://github.com/masterred92/WorldOfWhatever) | Beta: rolls a character-aware adventure to try, with optional challenges, Renown and account-wide achievements. | [CurseForge](https://www.curseforge.com/wow/addons/world-of-whatever) |
 
 ## Decompilation & Tooling
 
