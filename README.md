@@ -12,6 +12,8 @@ Addons are free on [CurseForge](https://www.curseforge.com/members/masterred/pro
 
 Follow [@MasterRed92 on X](https://x.com/MasterRed92) for addon updates and development news.
 
+If my addons save you time, you can [sponsor my work on GitHub](https://github.com/sponsors/masterred92). Your support helps me fix bugs and test updates after game patches. All addons stay free.
+
 ## Featured projects
 
 - [CEO-Zero](https://github.com/masterred92/ceo-zero): corporate governance spiderweb and executive-replacement suite, with a CLI. Interactive governance graph, integer-cent double-entry ledger with a SHA-256 audit chain, Solow-Swan Golden Rule macro simulator, consumer pass-through simulator, and SEC Rule 14a-8 proxy proposal generator.
