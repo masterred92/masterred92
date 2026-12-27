@@ -4,13 +4,18 @@
 
 **Play smarter. Know more.**
 
-I'm Kenny, an independent developer building focused tools for World of Warcraft: Forever. I also publish open-source tooling, governance software, and GBA decompilation study guides.
+I'm Kenny, an independent developer building focused tools for World of Warcraft: Forever. I also publish open-source tooling, reproducible research, governance software, and GBA decompilation study guides.
 
 Explore 31 addons across class and combat, economy and crafting, and raid and quality-of-life tools. The collection has 11.4K+ CurseForge downloads.
 
 Addons are free on [CurseForge](https://www.curseforge.com/members/masterred/projects) and GitHub.
 
 Follow [@MasterRed92 on X](https://x.com/MasterRed92) for addon updates and development news.
+
+## Research & learning
+
+- **[Explore the public research and learning index](research/)** — mathematics, computing, economic modeling and policy simulation.
+- **[Gravity — mathematical pattern discovery](research/gravity/)** — a research charter, mathematical field map, and reproducible experiments. Early-stage; no novel theorem claimed.
 
 ## Featured projects
 
@@ -78,7 +83,7 @@ Follow [@MasterRed92 on X](https://x.com/MasterRed92) for addon updates and deve
 | [decomp-practice](https://github.com/masterred92/decomp-practice) | Original C exercises for practising matching decompilation on x86, MIPS, and PowerPC. |
 | [Golden Sun decompilation](https://github.com/Coaltergeist/goldensun-decomp) | Contributor, with matched functions merged upstream. |
 
-## Other projects
+## Governance, simulation & other software
 
 | Project | Description |
 | --- | --- |
