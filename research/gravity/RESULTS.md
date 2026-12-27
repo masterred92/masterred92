@@ -28,6 +28,18 @@
 - Window chosen by viewing exploratory held-out scores would leak evaluation information; repeat on fresh data with validation-only tuning before confirmation.
 - [Details and checked results](experiments/force_recovery/).
 
+## GRA-008 through GRA-013 — Discovery methods and validation batch
+
+- 920 run records across six studies; paired methods and shared synthetic families, not independent scientific evidence.
+- GRA-008: 120 symbolic-library runs; in-grammar matches 30/30 clean, 30/30 at .01 noise and 19/30 at .05 noise. Outside-grammar and random baselines included.
+- GRA-009: 120 integral vs point runs, same validation observable and separate held-out trajectories. Improvement varies by force law; velocity Verlet generation matches trapezoidal velocity updates, so machine-precision clean results risk inverse crime.
+- GRA-010: 360 fresh-seed symbolic audit runs; 219/240 in-grammar matches; abstention accepts 277, of whom 41 have extrapolation NRMSE >.10. All 30 noise-only tests rejected, but all 30 nested-exponential fixtures accepted falsely as reliable extrapolations. A failed safety/quality gate, not a discovery.
+- GRA-011: 180 fresh-seed reruns of unchanged previous force estimator. At .01 noise Newton p median 2.139862; false noncentral warning 10/10, replicating earlier failure.
+- GRA-012: 60 off-grid tests; quantization and noise limit exact exponent estimates. Integral method not always better.
+- GRA-013: 80 alternate-RK4-generator tests. Integral improvement for p=2.5 survives generator change; other cases have mixed results. Not independent physical observation.
+- Previous graph count reran unchanged; 14 total unit tests across prior force and new discovery test suites passed.
+- [Detailed methodology, source code, results and limitations](experiments/pattern_discovery/). No novel law asserted. Prioritize validation under domain shift and independent fixtures before additional discovery claims.
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
