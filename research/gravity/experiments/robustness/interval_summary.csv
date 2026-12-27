@@ -1,0 +1,11 @@
+noise,domain,cases,mean_coverage
+clean,in_observed,96,0.9293077256944445
+clean,shift_observed,96,0.3343641493055555
+iid,in_observed,96,0.8970811631944443
+iid,shift_observed,96,0.5679796006944445
+heteroskedastic,in_observed,96,0.890842013888889
+heteroskedastic,shift_observed,96,0.32074652777777773
+biased,in_observed,96,0.8961046006944443
+biased,shift_observed,96,0.20583767361111108
+all,in_observed,384,0.9033338758680555
+all,shift_observed,384,0.35723198784722215
