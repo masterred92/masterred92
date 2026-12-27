@@ -7,6 +7,7 @@ Gravity is a public, early-stage research and learning project exploring mathema
 ## Start here
 - [Research charter and classification map](Gravity-Pattern-Research.md) — all 63 top-level MSC2020 subject areas, a pattern ontology, foundational approaches, and a discovery workflow.
 - [Graph calibration experiment](experiments/gravity_graph_calibration.py) — a dependency-free exact search for counterexamples.
+- [R&D survey](RND-SURVEY.md) — existing gravity research, mathematical equation discovery, observational datasets, limitations and proposed replication gates.
 - [Research log](RESULTS.md) — reproducible results, evidence status and candidate work.
 - [License](LICENSE) — applies only to original code and documentation in this Gravity directory; referenced works retain their own terms.
 
