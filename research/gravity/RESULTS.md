@@ -40,6 +40,21 @@
 - Previous graph count reran unchanged; 14 total unit tests across prior force and new discovery test suites passed.
 - [Detailed methodology, source code, results and limitations](experiments/pattern_discovery/). No novel law asserted. Prioritize validation under domain shift and independent fixtures before additional discovery claims.
 
+## GRA-014 — Robustness under domain shift
+
+- Status: 384 paired cases; 1,920 fits including bootstrap resamples; 12 prior synthetic fixtures, eight fresh seeds, four measurement regimes.
+- Source-domain gate: 53/290 accepted failures (18.28%); shifted-label gate: 14/235 (5.96%); bootstrap: 49/283 (17.31%); combined: 13/233 (5.58%). Combined retains 220/239 good cases versus 237/239 for source gate.
+- All 13 failures accepted by combined gate involve systematic measurement bias; shifted validation labels explain most improvement. Bootstrap uses unlabeled target-domain covariates.
+- Nominal 90% residual interval covers 90.33% of observed labels in-domain and 35.72% under shift. Coverage is not guaranteed beyond an exchangeable calibration domain.
+- [Reproduction, full CSVs and limitations](experiments/robustness/).
+
+## GRA-015 — Finite observation ambiguity
+
+- Status: exact rational verification of known polynomial interpolation construction; Chebyshev perturbations bounded by 0.001 on [0.4,1.8] can differ by ~7768.397 at x=3 for degree 10.
+- Implication: fit quality alone does not prove unique extrapolation without independently justified constraints. Not a novel theorem; large perturbations need not be physically admissible.
+- Five new unit tests passed across GRA-014/015. No new mathematical or physical law claimed.
+- [Proof construction and code](experiments/robustness/).
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
