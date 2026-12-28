@@ -1,0 +1,6 @@
+scenario | free root | free | block-first | static | aligned policy | full
+uniform 0 16.093750 16.093750 16.093750 17.656250 36
+aligned 2 13.585666 15.984416 15.984416 13.585666 36
+reversed 2 13.585666 15.984416 15.984416 21.618166 36
+rare 1 25.433082 25.433082 25.433082 25.849329 36
+mixture policy (0, (1, (2, (3, (5, (4, 'eligible', 'review'), 'review'), 'review'), 'review'), 'block'), 'block') aligned 5115013/320000 reversed 5115013/320000
