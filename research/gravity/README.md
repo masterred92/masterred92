@@ -15,6 +15,7 @@ Gravity is a public, early-stage research and learning project exploring mathema
 - [Identifiability and measurement design](experiments/identification/) — exact query complexity, passive ambiguity, parity coding and measurement calibration (GRA-022–025).
 - [Question selection and complementary information](experiments/question_selection/) — exact greedy counterexamples, parity synergy and equal-budget calibration (GRA-026–028).
 - [Minimal strict greedy trap](experiments/minimal_greedy/) — proof and verified eight-object, five-question counterexample (GRA-029); originality unestablished.
+- [Complete minimal greedy classification](experiments/greedy_classification/) — two equivalence classes, exact lookahead certificate and additive product gaps (GRA-030–032); novelty unestablished.
 - [Research log](RESULTS.md) — reproducible results, evidence status and candidate work.
 - [License](LICENSE) — applies only to original code and documentation in this Gravity directory; referenced works retain their own terms.
 
