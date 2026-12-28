@@ -1,0 +1,6 @@
+family,objects,classes,queries,lower_bound,optimal_worst,optimal_mean,greedy_worst,greedy_mean,fixed_min,states
+bits16,16,16,4,4,4,4.0,4,4.0,4,81
+threshold16,16,16,15,4,4,4.0,4,4.0,15,136
+singleton16,16,16,16,4,15,8.4375,15,8.4375,15,65535
+graph5_edge_triangle,21,13,11,4,4,3.769230769230769,4,3.769230769230769,11,90
+graph5_full,21,21,22,5,5,4.476190476190476,5,4.476190476190476,9,712
