@@ -1,12 +1,12 @@
 # MasterRed
 
-[![MasterRed](https://img.shields.io/badge/MasterRed-Play%20smarter%20%7C%20Know%20more-DB353A?labelColor=141416)](https://github.com/masterred92) ![WoW: Forever](https://img.shields.io/badge/WoW%3A%20Forever-Interface%2016001-C8A165?labelColor=141416) ![Independent developer](https://img.shields.io/badge/Independent-Developer-E7E7EA?labelColor=141416)
+[![MasterRed](https://img.shields.io/badge/MasterRed-Play%20smarter%20%7C%20Know%20more-DB353A?labelColor=141416)](https://github.com/masterred92) ![WoW: Forever](https://img.shields.io/badge/WoW%3A%20Forever-Interface%2016001%20%2F%2016002-C8A165?labelColor=141416) ![Independent developer](https://img.shields.io/badge/Independent-Developer-E7E7EA?labelColor=141416)
 
 **Play smarter. Know more.**
 
 I'm Kenny, an independent developer building focused tools for World of Warcraft: Forever. I also publish open-source tooling, reproducible research, governance software, and GBA decompilation study guides.
 
-Explore 31 addons across class and combat, economy and crafting, and raid and quality-of-life tools. The collection has 11.4K+ CurseForge downloads.
+Explore 32 addons across Hardcore survival, class and combat, economy and crafting, and raid and quality-of-life tools. The collection has 12.6K+ CurseForge downloads.
 
 Addons are free on [CurseForge](https://www.curseforge.com/members/masterred/projects) and GitHub.
 
@@ -23,7 +23,14 @@ Follow [@MasterRed92 on X](https://x.com/MasterRed92) for addon updates and deve
 - [Frost Mage Suite](https://github.com/masterred92/FrostMageSuite): seven configurable Frost Mage utilities.
 - [Gale Count](https://github.com/masterred92/GaleCount): Windfury tracking and post-combat damage statistics. 2.7K+ CurseForge downloads.
 - [Shadow Count](https://github.com/masterred92/ShadowCount): Nightfall and instant Shadow Bolt tracking. 2.2K+ CurseForge downloads.
-- [Dwarf Explorer's Bible](https://github.com/masterred92/DwarfExplorersBible): material exploration, crafting chains and auction price information. 2.0K+ CurseForge downloads.
+- [Dwarf Explorer's Bible](https://github.com/masterred92/DwarfExplorersBible): material exploration, crafting chains and auction price information. 2.3K+ CurseForge downloads.
+- [Hardcore Adventurer's Bible](https://github.com/masterred92/HardcoreAdventurersBible): *I gotta HAB it.* Survival field guide for WoW: Forever Hardcore with ruleset setup, safe gear, zone danger briefings, treasure routes, and the 12 Hardcore Legacy Points.
+
+## WoW: Forever — Hardcore
+
+| Addon | Description | Links |
+| --- | --- | --- |
+| [Hardcore Adventurer's Bible](https://github.com/masterred92/HardcoreAdventurersBible) | *I gotta HAB it.* Survival field guide for WoW: Forever Hardcore: ruleset setup, safe gear, zone danger briefings, treasure routes, and the 12 Hardcore Legacy Points. | [CurseForge](https://www.curseforge.com/wow/addons/hardcore-adventurers-bible) |
 
 ## WoW: Forever — Economy & Crafting
 
