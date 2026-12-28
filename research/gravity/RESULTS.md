@@ -73,6 +73,13 @@
 - GRA-025: 50,400 checkpoint records, 600 paired seeds, four noise regimes and seven policies. Biased-bit at 12 discovery queries: adaptive assumed 66.83%, random assumed 65%, calibrated (176 additional known-answer tests) 89.5%, oracle 91.67%. Earlier accuracy reversal not replicated; worse adaptive log loss persists. Costs not equal, no dominance assertion.
 - Seven new controls pass. [Methods, exact arguments, reproducible code and summaries](experiments/identification/). No new theorem or physical law claimed.
 
+## GRA-026 through GRA-028 — Question selection and complementary information
+
+- GRA-026: 80,561 query-library records, 54,391 separating. Exact worst-case depth; 1,150 tie-sensitive, 22 strictly greedy-suboptimal, all strict cases from sampled n=9–12. Compact nine-object six-question witness proves greedy 5 versus optimal 4 with independently checked explicit tree. No global minimality or novelty claim.
+- GRA-027: exact parity synergy, n=2–12, 88 rows. Every proper coordinate subset has zero target information; full bundle gives 1 bit and net value 3/4 vs stopping 1/2 under declared costs. Establishes failure of truncated myopic stopping in this model; known construction.
+- GRA-028: 4,800 batch records, 38,400 paired target evaluations; exact equal budget 160 measurements per eight-target batch. Biased stable adaptive assumed 82.31%, 44 calibration observations 83.75%; heterogeneous accuracy decreases, stale calibration under drift sharply degrades (57.19% at 44). Heavy calibration loses discovery budget. Synthetic and descriptive.
+- Eight new controls pass. [Code, methods, proofs, summaries and limitations](experiments/question_selection/). No novel theorem or physical law claimed.
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
