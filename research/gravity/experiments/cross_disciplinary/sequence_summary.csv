@@ -1,0 +1,16 @@
+family,prefix,cases,accepted,correct,unanimous,unanimous_correct
+in_grammar,6,64,64,64,64,64
+in_grammar,10,64,64,64,64,64
+in_grammar,14,64,64,64,64,64
+quadratic,6,1,1,1,1,1
+quadratic,10,1,1,1,1,1
+quadratic,14,1,1,1,1,1
+factorial,6,1,0,0,0,0
+factorial,10,1,0,0,0,0
+factorial,14,1,0,0,0,0
+random,6,64,0,0,0,0
+random,10,64,0,0,0,0
+random,14,64,0,0,0,0
+regime_switch,6,64,64,64,64,64
+regime_switch,10,64,64,0,64,0
+regime_switch,14,64,64,0,64,0

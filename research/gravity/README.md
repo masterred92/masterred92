@@ -11,6 +11,7 @@ Gravity is a public, early-stage research and learning project exploring mathema
 - [Force-law recovery benchmark](experiments/force_recovery/) — recover unknown exponents from synthetic trajectories, compare force families, and quantify noise sensitivity.
 - [Mathematical discovery and validation batch](experiments/pattern_discovery/) — sparse symbolic recovery, integral dynamics, fresh-seed countertests and alternate-integrator validation (920 run records).
 - [Robustness and extrapolation ambiguity](experiments/robustness/) — 384 paired stress-test cases, prediction-interval failures under domain shift, and exact interpolation counterexamples.
+- [Cross-disciplinary discovery calibration](experiments/cross_disciplinary/) — recurrence, exact graph invariants, active experiment selection, chaos, homology and group actions (GRA-016–021).
 - [Research log](RESULTS.md) — reproducible results, evidence status and candidate work.
 - [License](LICENSE) — applies only to original code and documentation in this Gravity directory; referenced works retain their own terms.
 

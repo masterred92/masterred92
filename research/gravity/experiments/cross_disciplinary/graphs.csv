@@ -1,0 +1,17 @@
+n,invariant,connected_unlabeled,connected_labeled,classes,ambiguous_graphs,collision_pairs
+4,degree_triangle,6,38,6,0,0
+4,colour_refinement,6,38,6,0,0
+4,walk_traces,6,38,6,0,0
+4,combined,6,38,6,0,0
+5,degree_triangle,21,728,21,0,0
+5,colour_refinement,21,728,21,0,0
+5,walk_traces,21,728,21,0,0
+5,combined,21,728,21,0,0
+6,degree_triangle,112,26704,94,36,18
+6,colour_refinement,112,26704,109,6,3
+6,walk_traces,112,26704,111,2,1
+6,combined,112,26704,112,0,0
+7,degree_triangle,853,1866256,462,578,861
+7,colour_refinement,853,1866256,836,34,17
+7,walk_traces,853,1866256,821,63,33
+7,combined,853,1866256,853,0,0
