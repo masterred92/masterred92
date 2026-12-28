@@ -95,6 +95,10 @@
 - GRA-032: prove additive O/G/W depths for Cartesian products with factor-local queries. k copies of a minimal trap have 8^k objects, 5k queries, O=4k and G=W=5k; checked through 512 objects.
 - Five controls pass. [Proofs, computational cross-check and limitations](experiments/greedy_classification/). Internal verification only; exact result novelty and external review pending.
 
+## GRA-033–035 — Joint questions
+
+One joint binary question brings all four ordered minimal pairs from (O,G,W) = (8,10,10) to (7,7,7). Analytic lower bound and finite upper certificate. BB requires three labels per side for this guarantee by exhaustive enumeration. AA admits two on one side. For k factors, ceil(k/2) additional tests of arity at most two suffice and are necessary for W = O. Internal checks only, novelty unresolved. [Proofs, failures, code and next questions](experiments/pair_tests/).
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
