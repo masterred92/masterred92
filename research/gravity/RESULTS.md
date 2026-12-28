@@ -80,6 +80,14 @@
 - GRA-028: 4,800 batch records, 38,400 paired target evaluations; exact equal budget 160 measurements per eight-target batch. Biased stable adaptive assumed 82.31%, 44 calibration observations 83.75%; heterogeneous accuracy decreases, stale calibration under drift sharply degrades (57.19% at 44). Heavy calibration loses discovery budget. Synthetic and descriptive.
 - Eight new controls pass. [Code, methods, proofs, summaries and limitations](experiments/question_selection/). No novel theorem or physical law claimed.
 
+## GRA-029 — Minimal strict greedy counterexample
+
+- Status: self-checked mathematical proof with independent exact certificate, external review and novelty screening pending.
+- In noiseless separating binary test libraries with equal costs, worst-case identification, and optimal greedy tie-breaking, strict suboptimality first occurs at eight objects and requires at least five distinct tests at that order.
+- General lemma proved: where all tests have smaller branch size at most two, an optimal greedy tree exists (promote first nonsingleton split past singleton chain, then induct).
+- Targeted eight-object witness (masks 22,24,48,66,123) yields optimal depth 4 vs best/worst greedy 5. Explicit tree and independent set-based solver agree. Three passing new controls; 1,200 random sanity checks of lemma. The proof, not search, establishes lower bounds.
+- Related literature on generalized binary search and splitting algorithms identifies suboptimality broadly; exact proposition originality not established. [Full proof, witness, reproducible search and references](experiments/minimal_greedy/).
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
