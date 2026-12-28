@@ -1,5 +1,9 @@
 # Research log
 
+## GRA-P1–P6 — Joint questions
+
+[Pair tests](experiments/pair_tests/) give depth seven with one new binary question. [Overlapping tests](experiments/triple_tests/) give ten for triples with two additions. Repeating the pair mask fails. For k factors and r extra tests involving at most two factors each, minimum optimal depth is 4k−r through floor(2k/3) additions. Includes a separate six-flag routing control. Internal proofs and finite certificates, external review pending.
+
 ## GRA-001 — Graph invariant counterexample calibration
 
 - Date: 2026-12-27.
@@ -94,10 +98,6 @@
 - GRA-031: truncated-depth lower bound B_h exact whenever B_h<=h+1; if O<=h+1, any bound-minimizing root and receding fixed-horizon policy are optimal. Both minimal traps need horizon 3 under specified immediate-balance tie rule; h=2 still fails.
 - GRA-032: prove additive O/G/W depths for Cartesian products with factor-local queries. k copies of a minimal trap have 8^k objects, 5k queries, O=4k and G=W=5k; checked through 512 objects.
 - Five controls pass. [Proofs, computational cross-check and limitations](experiments/greedy_classification/). Internal verification only; exact result novelty and external review pending.
-
-## GRA-033–035 — Joint questions
-
-One joint binary question brings all four ordered minimal pairs from (O,G,W) = (8,10,10) to (7,7,7). Analytic lower bound and finite upper certificate. BB requires three labels per side for this guarantee by exhaustive enumeration. AA admits two on one side. For k factors, ceil(k/2) additional tests of arity at most two suffice and are necessary for W = O. Internal checks only, novelty unresolved. [Proofs, failures, code and next questions](experiments/pair_tests/).
 
 ## Candidate studies — not verified novel opportunities
 
