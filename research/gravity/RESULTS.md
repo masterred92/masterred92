@@ -95,6 +95,14 @@
 - GRA-032: prove additive O/G/W depths for Cartesian products with factor-local queries. k copies of a minimal trap have 8^k objects, 5k queries, O=4k and G=W=5k; checked through 512 objects.
 - Five controls pass. [Proofs, computational cross-check and limitations](experiments/greedy_classification/). Internal verification only; exact result novelty and external review pending.
 
+## GRA-033 through GRA-036 — Black-box discovery and falsification
+
+- GRA-033: all 5,898 labeled complete binary DFA implementations of order 1–3, 1,054 distinct languages, independent product-BFS equivalence check. Horizon four sufficient by partition refinement; explicit sharp witness; 580 distinct-language pairs indistinguishable through length three.
+- GRA-034: 8,432 exact identification runs; balanced splitting mean 10.1025 queries, worst 11 (information lower bound ceil(log2 1054)=11); shortlex mean 17.9791. Cost-aware mean cost 31.3966 versus 34.8501 for greedy; worst queries rise to 12. Exact small minimax verified.
+- GRA-035: 3,000 sampled four-state implementations, 953 genuinely out of model. Early singleton falsely accepts all 953; full horizon four accepts 86; horizon five accepts none, certifiable given four-state upper bound. Proof of forced acceptance for exclusive nontrivial splits and of finite-query impossibility over unrestricted regular languages.
+- GRA-036: 1,800 noisy trajectories, 3,600 checkpoints. True .15 flip rate at 32 observations: matched adaptive 254/300 correct, random 149/300, mismatched .01 assumption 253/300; mismatched 24/271 accepted predictions incorrect vs matched 0/181. Synthetic, not population guarantees.
+- Six new controls pass. [Proofs, code, summaries, limitations and prioritized next study](experiments/black_box_discovery/). Established finite-state theory and bounded computational evidence; no novel theorem or physical law claimed.
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
