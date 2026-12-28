@@ -12,6 +12,7 @@ Gravity is a public, early-stage research and learning project exploring mathema
 - [Mathematical discovery and validation batch](experiments/pattern_discovery/) — sparse symbolic recovery, integral dynamics, fresh-seed countertests and alternate-integrator validation (920 run records).
 - [Robustness and extrapolation ambiguity](experiments/robustness/) — 384 paired stress-test cases, prediction-interval failures under domain shift, and exact interpolation counterexamples.
 - [Cross-disciplinary discovery calibration](experiments/cross_disciplinary/) — recurrence, exact graph invariants, active experiment selection, chaos, homology and group actions (GRA-016–021).
+- [Identifiability and measurement design](experiments/identification/) — exact query complexity, passive ambiguity, parity coding and measurement calibration (GRA-022–025).
 - [Research log](RESULTS.md) — reproducible results, evidence status and candidate work.
 - [License](LICENSE) — applies only to original code and documentation in this Gravity directory; referenced works retain their own terms.
 

@@ -65,6 +65,14 @@
 - GRA-021: binary words of lengths 3–12, canonical rotation/reflection orbits cross-checked by Burnside counts; at length 12, 352 necklaces and 224 bracelets.
 - Eight new control tests passed. Established math and bounded synthetic evidence; no new theorem or law asserted. [Methods, code, summaries and limitations](experiments/cross_disciplinary/).
 
+## GRA-022 through GRA-025 — Identifiability and measurement design
+
+- GRA-022: exact binary query complexity. Five-vertex connected graphs: 21 classes, five worst-case adaptive versus nine fixed queries from the specified invariant-threshold library. Independent exhaustive fixed-subset test.
+- GRA-023: all 128 affine binary rule/state combinations; passive observation uniquely identifies 64 forever (finite-state complete orbit verified), four independent interventions identify 128. Rank-nullity and invariant span argument.
+- GRA-024: exhaustive 32,192 distinct parity-query designs; exact uniform-message maximum likelihood error at two flip rates. At seven observations and p=.1, best-distance parity design 14.96944% error vs repeated bits 34.39%; not optimal over arbitrary cost/noise/query models.
+- GRA-025: 50,400 checkpoint records, 600 paired seeds, four noise regimes and seven policies. Biased-bit at 12 discovery queries: adaptive assumed 66.83%, random assumed 65%, calibrated (176 additional known-answer tests) 89.5%, oracle 91.67%. Earlier accuracy reversal not replicated; worse adaptive log loss persists. Costs not equal, no dominance assertion.
+- Seven new controls pass. [Methods, exact arguments, reproducible code and summaries](experiments/identification/). No new theorem or physical law claimed.
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
