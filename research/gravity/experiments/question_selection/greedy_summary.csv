@@ -1,0 +1,12 @@
+n,design,total,separating,tie_sensitive,strict_greedy,max_worst_gap,max_best_gap
+3,all_libraries,8,4,0,0,0,0
+4,all_libraries,128,96,0,0,0,0
+5,all_libraries,32768,31692,0,0,0,0
+6,all_at_most_4_queries,36457,14385,720,0,1,0
+6,seeded_random,1600,1371,27,0,1,0
+7,seeded_random,1600,1263,84,0,1,0
+8,seeded_random,1600,1171,59,0,1,0
+9,seeded_random,1600,1187,6,5,1,1
+10,seeded_random,1600,1154,30,3,1,1
+11,seeded_random,1600,1051,93,5,2,1
+12,seeded_random,1600,1017,131,9,1,1
