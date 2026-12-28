@@ -1,8 +1,8 @@
-# GRA-033–035 | How much does one joint question buy?
+# GRA-P1–P3 | How much does one joint question buy?
 
 28 December 2026. Internal mathematical arguments and finite certificates. No claim of novelty or independent external review.
 
-## GRA-033. Sharp depth with one extra binary test
+## GRA-P1. Sharp depth with one extra binary test
 
 Use the [GRA-030–032 model](../greedy_classification/). Identify an ordered pair of objects by adaptive, noiseless, unit-cost yes/no questions. The possible values of each object, indexed from 0 in the order shown, are
 
@@ -27,7 +27,7 @@ It remains to consider a high bit. By symmetry take the first factor. Its 16 one
 
 Equivalently bit 8i+j of 0x6f23236fdc6f2323 encodes pair (i,j). The split is 35/29, beating the best local 24/40. For each surviving set S, take all nonconstant tests maximising the smaller child size. W(S) is zero on singletons and otherwise one plus the maximum W over both children of all those tests. This follows by induction since each child is smaller and any permitted continuation can be selected there. Both implementations certify W = 7. As O ≤ G ≤ W, the lower bound gives equality. The Python solver also minimises over all tests for O and over tied tests for G, taking the worse answer before minimisation.
 
-## GRA-034. Failures and minimum local alphabet
+## GRA-P2. Failures and minimum local alphabet
 
 **Counterexamples.** For every pair type, XOR of membership in index set {0,2,4,6} on each side splits 32/32 but gives (7,9,9). XOR of membership in {0,1} gives (8,8,10). Thus perfect initial balance can be worse for greedy search, and a favourable tie policy can hide failure. An initial seeded search found a working AA mask at draw 1,082. A subsequent search over three groups per side gave the smaller table above. The mask is a fixed certificate, not an estimate of the probability of success.
 
@@ -44,7 +44,7 @@ Proof of coverage. With two labels on the first side, a truth table has at most 
 
 The broader conjecture that every type requires three labels on each side therefore **fails**. AND checks all 254² nonconstant local predicate pairs. XOR checks 127² up to complements. These are overlapping controls, not additional independent samples. Python repeats XOR except the redundant transpose. The two-row enumeration has one implementation.
 
-## GRA-035. Exact number of additions needed to eliminate the greedy gap
+## GRA-P3. Exact number of additions needed to eliminate the greedy gap
 
 **Corollary (conditional on the finite certificates).** For k ≥ 1 factors of either type, if each added binary test depends on at most two factors, the minimum number making W = O is ceil(k/2).
 
@@ -64,6 +64,6 @@ Compare with [Python output](results.txt) and [C++ output](audit.txt). Python re
 
 [Jain, Klauck and Santha](https://arxiv.org/abs/1004.0105) study direct sums in decision tree complexity. [Nowak](https://arxiv.org/abs/0910.4397) studies generalized binary search. Adding a joint test changes the allowed queries. Neither reference is offered as a proof of the table or evidence of novelty.
 
-1. **Highest priority, high impact and tractability, exact baseline.** For three factors with two overlapping pair tests, can W = O ≤ 10? Disjoint blocks give 11. A nine-step tree requires a balanced root. Search small label tables first, then seek a structural obstruction. Failure in a restricted class cannot rule out all tables.
+1. **Highest priority, high impact and tractability, exact baseline.** Resolved in [the triple study](../triple_tests/). For three factors with two overlapping pair tests, can W = O ≤ 10? Disjoint blocks give 11. A nine-step tree requires a balanced root. Search small label tables first, then seek a structural obstruction. Failure in a restricted class cannot rule out all tables.
 2. **High impact, moderate tractability, limited evidence.** Charge extra for joint tests and reoptimise worst-case cost. The seven-step construction costs six plus the joint price, so its worst cost beats the old optimum only below price two. This does not characterise every strategy.
 3. **Moderate impact, high tractability, single implementation.** Independently reproduce the two-row counts using a different representation and explain the AB/BA asymmetry by hand.
