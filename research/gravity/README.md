@@ -4,6 +4,10 @@
 
 Gravity is a public, early-stage research and learning project exploring mathematical patterns: recurrence, symmetry, invariance, growth, geometry, connectivity, stochastic dependence, information, dynamics and emergence. We aim to find transferable mathematical structures, identify where analogies fail, and investigate potentially overlooked connections.
 
+## Joint questions and greedy search
+
+- [Pairs (P1–P3)](experiments/pair_tests/) and [triples (P4–P6)](experiments/triple_tests/) give sharp depth bounds, reproducible counterexamples and a synthetic governance routing exercise.
+
 ## Start here
 - [Research charter and classification map](Gravity-Pattern-Research.md) — all 63 top-level MSC2020 subject areas, a pattern ontology, foundational approaches, and a discovery workflow.
 - [Graph calibration experiment](experiments/gravity_graph_calibration.py) — a dependency-free exact search for counterexamples.
@@ -16,7 +20,6 @@ Gravity is a public, early-stage research and learning project exploring mathema
 - [Question selection and complementary information](experiments/question_selection/) — exact greedy counterexamples, parity synergy and equal-budget calibration (GRA-026–028).
 - [Minimal strict greedy trap](experiments/minimal_greedy/) — proof and verified eight-object, five-question counterexample (GRA-029); originality unestablished.
 - [Complete minimal greedy classification](experiments/greedy_classification/) — two equivalence classes, exact lookahead certificate and additive product gaps (GRA-030–032); novelty unestablished.
-- [Joint questions and greedy search](experiments/pair_tests/) — one extra binary test achieves sharp depth seven, with exhaustive label limits and a block construction (GRA-033–035).
 - [Research log](RESULTS.md) — reproducible results, evidence status and candidate work.
 - [License](LICENSE) — applies only to original code and documentation in this Gravity directory; referenced works retain their own terms.
 
