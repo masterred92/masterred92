@@ -1,0 +1,7 @@
+in_model,method,runs,correct,reject,false_accept
+0,early,953,0,0,953
+0,full4,953,0,867,86
+0,full5,953,0,953,0
+1,early,2047,2047,0,0
+1,full4,2047,2047,0,0
+1,full5,2047,2047,0,0
