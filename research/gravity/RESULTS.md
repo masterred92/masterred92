@@ -55,6 +55,16 @@
 - Five new unit tests passed across GRA-014/015. No new mathematical or physical law claimed.
 - [Proof construction and code](experiments/robustness/).
 
+## GRA-016 through GRA-021 — Cross-disciplinary calibration
+
+- GRA-016: 582 exact sequence records, 620 candidate recurrences. 192/192 in-grammar forecasts correct; 192/192 random rejected; 128/192 regime-switch forecasts fail despite unanimous validation. Repeated prefixes and deliberately placed switch.
+- GRA-017: 992 connected unlabeled graphs (orders 4–7), exact permutation orbit enumeration. Combined colour refinement and adjacency traces distinguish all tested representatives; known 16-vertex rook/Shrikhande pair refutes general uniqueness.
+- GRA-018: 400 paired seeds, 9,600 checkpoints. At 12 queries, matched adaptive accuracy 96.75% vs random 85%; noise mismatch adaptive assumed 61.75% vs random assumed 67%; adaptive oracle-known 92.5% vs random oracle-known 74.5%.
+- GRA-019: 576 logistic map cases. At r=4 median first separation >.01: 7,21,34 iterations for 1e-4,1e-8,1e-12 perturbations. Finite precision and fixed parameters.
+- GRA-020: all 6,212 five-vertex labeled complexes of dimension at most two, GF(2) Betti numbers; 5,188 differ from own 1-skeleton. Euler check throughout.
+- GRA-021: binary words of lengths 3–12, canonical rotation/reflection orbits cross-checked by Burnside counts; at length 12, 352 necklaces and 224 bracelets.
+- Eight new control tests passed. Established math and bounded synthetic evidence; no new theorem or law asserted. [Methods, code, summaries and limitations](experiments/cross_disciplinary/).
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
