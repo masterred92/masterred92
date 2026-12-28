@@ -1,0 +1,7 @@
+factors,objects,queries,optimal,best_greedy,worst_greedy,states
+A,8,5,4,5,5,44
+B,8,5,4,5,5,44
+AA,64,10,8,10,10,1936
+AB,64,10,8,10,10,1936
+BB,64,10,8,10,10,1936
+AAB,512,15,12,15,15,85184
