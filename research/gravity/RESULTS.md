@@ -88,6 +88,13 @@
 - Targeted eight-object witness (masks 22,24,48,66,123) yields optimal depth 4 vs best/worst greedy 5. Explicit tree and independent set-based solver agree. Three passing new controls; 1,200 random sanity checks of lemma. The proof, not search, establishes lower bounds.
 - Related literature on generalized binary search and splitting algorithms identifies suboptimality broadly; exact proposition originality not established. [Full proof, witness, reproducible search and references](experiments/minimal_greedy/).
 
+## GRA-030 through GRA-032 — Classification, lookahead and composition
+
+- GRA-030: elementary proof that all minimal 8-object/5-test strict traps fall into exactly two equivalence classes. Normal form 560 cases, 10 strict; independent C++ exhaustive search 2,629,575 normalized row sets, 400 traps (160/240). Exact analytic counts and explicit trees.
+- GRA-031: truncated-depth lower bound B_h exact whenever B_h<=h+1; if O<=h+1, any bound-minimizing root and receding fixed-horizon policy are optimal. Both minimal traps need horizon 3 under specified immediate-balance tie rule; h=2 still fails.
+- GRA-032: prove additive O/G/W depths for Cartesian products with factor-local queries. k copies of a minimal trap have 8^k objects, 5k queries, O=4k and G=W=5k; checked through 512 objects.
+- Five controls pass. [Proofs, computational cross-check and limitations](experiments/greedy_classification/). Internal verification only; exact result novelty and external review pending.
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
