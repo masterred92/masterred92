@@ -103,6 +103,12 @@
 - GRA-036: 1,800 noisy trajectories, 3,600 checkpoints. True .15 flip rate at 32 observations: matched adaptive 254/300 correct, random 149/300, mismatched .01 assumption 253/300; mismatched 24/271 accepted predictions incorrect vs matched 0/181. Synthetic, not population guarantees.
 - Six new controls pass. [Proofs, code, summaries, limitations and prioritized next study](experiments/black_box_discovery/). Established finite-state theory and bounded computational evidence; no novel theorem or physical law claimed.
 
+## GRA-037 through GRA-040 — Question discovery and falsification
+
+- Minimum verification cost across 26 candidates drops from mean 27 to 25.31 when maximum input length increases from three to four. 24 improve. Extending to five helps four more relative to four. All 78 optima checked with a separate integer solver. Constant-language optimum proved for arbitrary state bounds.
+- Exact small decision problem shows no advantage for joint selection. Across 166,050 larger policy evaluations, rankings depend on budget. At prior .5 and cap 48 joint information decides all 1,054 in-scope languages correctly but falsely accepts 77 of 791 larger outsider draws.
+- [Study, proofs, sources, tables and reproduction](experiments/question_discovery/). Noiseless finite model. External replication and novelty assessment pending.
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
