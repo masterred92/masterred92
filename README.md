@@ -4,7 +4,7 @@
 
 **Play smarter. Know more.**
 
-I'm Kenny, an independent developer building focused tools for World of Warcraft: Forever. I also publish open-source tooling, reproducible research, governance software, and GBA decompilation study guides.
+I'm Kenny, an independent developer building tools for World of Warcraft: Forever. I also publish mathematical experiments, scenario models and GBA decompilation study guides.
 
 Explore 32 addons across Hardcore survival, class and combat, economy and crafting, and raid and quality-of-life tools. The collection has 12.6K+ CurseForge downloads.
 
@@ -14,12 +14,10 @@ Follow [@MasterRed92 on X](https://x.com/MasterRed92) for addon updates and deve
 
 ## Research & learning
 
-- **[Explore the public research and learning index](research/)** — mathematics, computing, economic modeling and policy simulation.
-- **[Gravity — mathematical pattern discovery](research/gravity/)** — a research charter, mathematical field map, and reproducible experiments. Early-stage; no novel theorem claimed.
+[Research and learning index](research/) · [Gravity experiments](research/gravity/RESULTS.md)
 
 ## Featured projects
 
-- [CEO-Zero](https://github.com/masterred92/ceo-zero): corporate governance spiderweb and executive-replacement suite, with a CLI. Interactive governance graph, integer-cent double-entry ledger with a SHA-256 audit chain, Solow-Swan Golden Rule macro simulator, consumer pass-through simulator, and SEC Rule 14a-8 proxy proposal generator.
 - [Frost Mage Suite](https://github.com/masterred92/FrostMageSuite): seven configurable Frost Mage utilities.
 - [Gale Count](https://github.com/masterred92/GaleCount): Windfury tracking and post-combat damage statistics. 2.7K+ CurseForge downloads.
 - [Shadow Count](https://github.com/masterred92/ShadowCount): Nightfall and instant Shadow Bolt tracking. 2.2K+ CurseForge downloads.
@@ -94,10 +92,10 @@ Follow [@MasterRed92 on X](https://x.com/MasterRed92) for addon updates and deve
 
 | Project | Description |
 | --- | --- |
-| [CEO-Zero](https://github.com/masterred92/ceo-zero) | Corporate Governance Spiderweb + Executive-Replacement Suite & CLI. |
-| [Nexus Economy](https://github.com/masterred92/nexus-economy) | Open research prototype for demand-driven coordination, supply chains, and transparent resource contributions. |
+| [CEO-Zero](https://github.com/masterred92/ceo-zero) | Explore how assumptions about executive duties affect projected costs and prices. |
+| [Nexus Economy](https://github.com/masterred92/nexus-economy) | Compare supplier access, fulfilment and fees in an offline purchasing simulation. |
 | [FC Mod Helper](https://github.com/masterred92/fc-mod-helper) | Patch-safety checks, save backups, and a youth academy tracker for EA SPORTS FC Career Mode modding on PC (offline). No game files included. ([Releases](https://github.com/masterred92/fc-mod-helper/releases/latest)) |
-| [policy-simulator](https://github.com/masterred92/policy-simulator) | An interactive US and Australia policy simulator with sourced data. |
+| [Policy Simulator](https://github.com/masterred92/policy-simulator) | Compare US and Australian policy scenarios and inspect the assumptions behind their estimates. |
 
 ---
 

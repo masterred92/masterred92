@@ -1,6 +1,6 @@
 # GRA-030–032 — Complete classification, bounded lookahead, and product systems
 
-Research date 2026-12-28 (client local date). Builds on GRA-029. Exact mathematical arguments plus two computational enumeration implementations. Originality not established; external proof review and prior-art search remain necessary.
+The [eight-object counterexample](../minimal_greedy/) has two minimal forms. This study gives a proof and compares two enumerations. [Classes](classes.csv) · [Product checks](products.csv)
 
 ## Model and reproduction
 
@@ -64,10 +64,8 @@ Proof by induction on the total number of surviving candidates (or sum of factor
 
 Taking k copies of either A or B gives 8^k objects and 5k coordinate-only questions; optimal depth 4k, every balanced greedy policy worst depth at least 5k and at most 5k. This is an explicit family with additive gap k and ratio 5/4, not a claim that this ratio is maximal (larger known approximation gaps may exist). Independent factor-state recurrence verifies k=1,2,3 including mixed types, up to 512 objects and 15 questions. Product proof is limited to libraries that do not include cross-factor tests.
 
-## Prior art, evidence, and next steps
+## Related work
 
 - Nowak, The Geometry of Generalized Binary Search, https://arxiv.org/abs/0910.4397 (greedy search, structural conditions, approximation literature).
 - Garey and Graham, Performance bounds on the splitting algorithm for binary testing, https://fanchung.ucsd.edu/ron/papers/74_03_splitting.pdf (expected cost).
 - Lookahead and Pathology in Decision Tree Induction, https://ijcai.org/proceedings/1995/133 (related lookahead studies; different objectives/data models).
-
-The exact minimal classes and limited lemmas were derived here and verified internally with code and elementary arguments. They may be known or implicit in existing work. No claim of priority or external independent replication. Separate future problem: allow selected cross-factor questions and quantify how many are necessary to reduce the additive greedy gap; also search for larger gap per question and earlier structural characterizations. Check literature first, then attempt proof or explicit counterexample.

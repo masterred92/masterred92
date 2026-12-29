@@ -1,6 +1,6 @@
 # GRA-029 — Minimal strict greedy counterexample
 
-2026-12-28. A finite combinatorial result with a proof and an explicit independently verified witness. **Novelty not established; independent mathematical review requested.**
+The most balanced question can cost one extra turn even when every tie is resolved optimally. [Check the eight paths](witness.csv).
 
 ## Statement
 
@@ -61,6 +61,6 @@ The first script writes witness.csv and also checks optimal/best-greedy/worst-gr
 
 ## Prior art and status
 
-Generalized binary search and suboptimality are well-established; e.g. Nowak, The Geometry of Generalized Binary Search, https://arxiv.org/abs/0910.4397; Garey and Graham, Performance bounds on the splitting algorithm for binary testing, https://fanchung.ucsd.edu/ron/papers/74_03_splitting.pdf (addresses expected-cost bounds); Golovin and Krause, Adaptive Submodularity, https://arxiv.org/abs/1003.3967 (related guarantees). Targeted searches did not locate the precise minimality proposition, but absence from search results is not originality evidence. It may be known, implicit, or independently derived before. Request external review of proof and prior art before claiming novelty.
+Generalized binary search and suboptimality are well-established; e.g. Nowak, The Geometry of Generalized Binary Search, https://arxiv.org/abs/0910.4397; Garey and Graham, Performance bounds on the splitting algorithm for binary testing, https://fanchung.ucsd.edu/ron/papers/74_03_splitting.pdf (addresses expected-cost bounds); Golovin and Krause, Adaptive Submodularity, https://arxiv.org/abs/1003.3967 (related guarantees).
 
-Next: characterize all minimal traps up to relabeling; determine minimal sizes for larger additive gaps; investigate whether bounded lookahead resolves these traps. These are candidate research directions, not verified open problems.
+The minimality argument awaits external review. See the [classification and lookahead study](../greedy_classification/) for the two minimal classes.

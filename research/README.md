@@ -1,18 +1,19 @@
-# Research & Learning
+# Research and learning
 
-An index of MasterRed's public research, learning resources and reproducible experiments. These projects are separate from the [WoW addon catalogue](https://masterred92.github.io/).
+## Experiments
 
-| Area | Project | What you can find |
+| Question | Start here | What the evidence covers |
 | --- | --- | --- |
-| Mathematics and pattern discovery | [Gravity](gravity/) | Field map, pattern taxonomy, research opportunities, and reproducible computational experiments. |
-| Computing and reverse engineering | [Decompilation library](https://github.com/masterred92/decomp-library) | Study guides and resources for learning decompilation. |
-| Computing practice | [Decompilation practice](https://github.com/masterred92/decomp-practice) | Original C exercises for matching assembly. |
-| Systems programming | [GBA toolkit](https://github.com/masterred92/gba-decomp-toolkit), [toolkit scripts](https://github.com/masterred92/decomp-toolkit-scripts) | Infrastructure and helpers for learning and practice. |
-| Governance and economic modeling | [CEO-Zero](https://github.com/masterred92/ceo-zero), [Nexus Economy](https://github.com/masterred92/nexus-economy) | Open prototypes, models and simulation tools. |
-| Public policy modeling | [Policy Simulator](https://github.com/masterred92/policy-simulator) | Interactive policy simulation. |
+| Can the most balanced question cost an extra turn? | [Gravity](gravity/) · [Eight-object example](gravity/experiments/minimal_greedy/) | A proof and an executable decision tree for a finite, noiseless model. [More results](gravity/RESULTS.md) include failed tests of extrapolation. |
+| Does earlier supplier access reduce costs? | [Nexus Economy](https://github.com/masterred92/nexus-economy) · [Results](https://github.com/masterred92/nexus-economy/blob/main/RESULTS.md) | Paired simulations and a separate shipment benchmark. Cost rankings reverse under a sufficiently high fee in the tested scenario. |
 
-## How to use the work
+## Scenario tools
 
-Start with the relevant project's README. Consult its license, assumptions, sources and test instructions before reuse. Experimental models are not validated policy recommendations or scientific discoveries unless explicitly supported by independent evidence. Corrections and reproducible counterexamples are welcome via issues and pull requests.
+- [CEO-Zero](https://github.com/masterred92/ceo-zero) estimates the effect of reassigning duties using assumed costs and replacement rates. Actual savings remain unmeasured.
+- [Policy Simulator](https://github.com/masterred92/policy-simulator) compares US and Australian policy scenarios. Check the inputs, the estimate labels and the [corrections](https://github.com/masterred92/policy-simulator/blob/main/docs/data-fixes.md) before interpreting the figures.
 
-This index links public projects only; the individual repositories retain their own history, license and maintainers.
+## Computing practice
+
+[Study guides](https://github.com/masterred92/decomp-library) · [C exercises](https://github.com/masterred92/decomp-practice) · [GBA toolkit](https://github.com/masterred92/gba-decomp-toolkit) · [Setup scripts](https://github.com/masterred92/decomp-toolkit-scripts)
+
+Each project has its own sources, tests and terms of use. To report a discrepancy, include the revision, command, expected output and observed output in that project's issue tracker.

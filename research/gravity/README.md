@@ -1,43 +1,28 @@
-# Gravity: the mathematics of patterns
+# Gravity
 
-**Mission:** Master patterns using mathematics. The ultimate objective is mathematical discovery, not merely mathematical literacy.
+**Which questions distinguish competing explanations, and when can all the surviving explanations be wrong?**
 
-Gravity is a public, early-stage research and learning project exploring mathematical patterns: recurrence, symmetry, invariance, growth, geometry, connectivity, stochastic dependence, information, dynamics and emergence. We aim to find transferable mathematical structures, identify where analogies fail, and investigate potentially overlooked connections.
+Consider eight objects and five available yes/no tests. The most balanced first test splits the objects into groups of three and five. On the five-object branch every remaining test can isolate only one object. That makes five questions in the worst case. A less balanced first test guarantees an answer in four.
 
 ## Start here
-- [Research charter and classification map](Gravity-Pattern-Research.md) — all 63 top-level MSC2020 subject areas, a pattern ontology, foundational approaches, and a discovery workflow.
-- [Graph calibration experiment](experiments/gravity_graph_calibration.py) — a dependency-free exact search for counterexamples.
-- [R&D survey](RND-SURVEY.md) — existing gravity research, mathematical equation discovery, observational datasets, limitations and proposed replication gates.
-- [Force-law recovery benchmark](experiments/force_recovery/) — recover unknown exponents from synthetic trajectories, compare force families, and quantify noise sensitivity.
-- [Mathematical discovery and validation batch](experiments/pattern_discovery/) — sparse symbolic recovery, integral dynamics, fresh-seed countertests and alternate-integrator validation (920 run records).
-- [Robustness and extrapolation ambiguity](experiments/robustness/) — 384 paired stress-test cases, prediction-interval failures under domain shift, and exact interpolation counterexamples.
-- [Cross-disciplinary discovery calibration](experiments/cross_disciplinary/) — recurrence, exact graph invariants, active experiment selection, chaos, homology and group actions (GRA-016–021).
-- [Identifiability and measurement design](experiments/identification/) — exact query complexity, passive ambiguity, parity coding and measurement calibration (GRA-022–025).
-- [Question selection and complementary information](experiments/question_selection/) — exact greedy counterexamples, parity synergy and equal-budget calibration (GRA-026–028).
-- [Minimal strict greedy trap](experiments/minimal_greedy/) — proof and verified eight-object, five-question counterexample (GRA-029); originality unestablished.
-- [Complete minimal greedy classification](experiments/greedy_classification/) — two equivalence classes, exact lookahead certificate and additive product gaps (GRA-030–032); novelty unestablished.
-- [Black-box discovery benchmark](experiments/black_box_discovery/) — exhaustive finite-state identification, sharp audit horizon, open-world false acceptance and noisy inference (GRA-033–036).
-- [The mathematics of discovery](experiments/question_discovery/) — which questions verify an explanation most cheaply? Exact audits, longer-input counterexamples and failures under model shift (GRA-037–040).
-- [Testing unanimous predictions](experiments/unanimous_audits/) — eight matched audit designs and a threshold-dependent reversal (GRA-041–043).
-- [Research log](RESULTS.md) — reproducible results, evidence status and candidate work.
-- [License](LICENSE) — applies only to original code and documentation in this Gravity directory; referenced works retain their own terms.
 
-## Reproduce the first experiment
+Run the [eight-object example and proof](experiments/minimal_greedy/) from the repository root with Python 3.12. The verifier checks the proposed tree on every object.
 
-Python 3 (standard library only). From the root of this repository:
+~~~sh
+cd research/gravity/experiments/minimal_greedy
+python3 verify.py
+~~~
 
-```sh
-python3 research/gravity/experiments/gravity_graph_calibration.py
-```
+The argument concerns equal-cost tests, exact answers and worst-case depth. For a separate example using only graph traversal, run [the six-vertex counterexample](experiments/gravity_graph_calibration.py).
 
-The script enumerates all 32,768 labeled six-vertex simple undirected graphs and checks a specific invariant-based hypothesis on connected graphs. Expected summary: 26,704 connected graphs, 94 invariant groups and 2,880 discrepancies with first group representatives. See the research log for the exact interpretation.
+## Explore the results
 
-## Evidence standards
+- [Question selection](experiments/greedy_classification/) classifies the smallest examples and checks what changes when the search looks ahead.
+- [Synthetic gravity](experiments/force_recovery/) shows how an apparently correct radial exponent can hide a missing force component.
+- [Testing a model](experiments/black_box_discovery/) shows why finding a single matching candidate can give false confidence. [Follow-up audits](experiments/unanimous_audits/) test how to challenge it.
 
-Distinguish established results, bounded computational evidence, conjectures, empirical findings, refutations, and unscreened opportunities. A finite search is not a universal proof; an exact counterexample can refute a universal claim. No original mathematical discovery is claimed in this initial version.
+The [results index](RESULTS.md) links every study, including failed replications. Proofs here are mathematical arguments with computational checks. The simulations use known generators. Neither a new law of gravity nor historical priority for a theorem has been established.
 
-## Contributing
+[Mathematical field map](Gravity-Pattern-Research.md) · [Gravity literature and tools](RND-SURVEY.md) · [MIT licence for original work](LICENSE)
 
-Propose a precisely stated problem with sources, assumptions, baseline, falsification criteria and a reproducible method. Report failures as well as successes. If suggesting a novel result, provide prior-art checks and a proof or appropriately qualified empirical evidence. Open an issue or pull request in the profile repository, with `Gravity` in the title.
-
-AI-assisted drafts and code require the same review and verification as human-authored material.
+AI assisted with the writing and code. Independent checks are welcome. To challenge a result, open an issue with the study ID and a counterexample, reproduction command or earlier reference.

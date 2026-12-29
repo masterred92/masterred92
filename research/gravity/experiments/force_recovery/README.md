@@ -1,6 +1,6 @@
 # Force-law recovery: GRA-006 and GRA-007
 
-**Status:** synthetic computational calibration, 2026-12-27. No observational data analyzed and no novel physics claimed. This is an original low-compute baseline, not a replication of the neural network in Lemos et al. and not unrestricted symbolic regression.
+Fitting a radial exponent near two missed a tangential force. The vector residual revealed it. These trajectories are synthetic. The estimator compares a restricted set of candidate laws.
 
 ## Reproduce
 
@@ -10,11 +10,13 @@ Tested under Python 3.12.16 and NumPy 2.3.5. From this directory, using an envir
 python -m unittest -v
 python force_recovery.py --out results.json
 python window_sweep.py
+python export_csv.py
 ```
 
-Six unit tests passed (exact power and softening recovery, tangential negative control, mass-scale degeneracy, split separation, end-to-end clean Newtonian recovery). The scripts generate full primary run JSON and sweep summary JSON; checked-in CSV outputs document this run. No extra project dependencies or external data needed.
+The exporter reads the two generated JSON files and rebuilds the [runs](results_runs.csv), [primary summary](results_summary.csv) and [window sweep](window_summary.csv).
 
 ## Design
+
 - Six nondimensional synthetic position-dependent acceleration fields: power exponents 1, 2, 2.5, -1, a softened inverse-square field (epsilon 0.65), and an inverse-square radial field with an added tangential acceleration (25% of radial magnitude).
 - Velocity Verlet with fixed dt 0.005, 600 steps; near-circular initial conditions. Independent initial radii for train (0.8, 1, 1.25, 1.5, 1.8), validation (0.9, 1.4, 1.65), test (2.2, 2.6, 3). Test radii here are initial conditions, not a guarantee that realized radial ranges are disjoint. Angle and noise generated with seeds 0–4.
 - IID Gaussian measurement noise with absolute standard deviations 0, 0.001, 0.01 on each coordinate of position and velocity (nondimensional, not percentage noise).
@@ -24,6 +26,7 @@ Six unit tests passed (exact power and softening recovery, tangential negative c
 - Test vector NRMSE = sqrt(sum squared vector residual / sum squared true acceleration). It is not a trajectory rollout validation. The validation noncentral warning triggers tangential residual fraction > 0.15; uncalibrated heuristic, not a statistical significance test.
 
 ## GRA-006 primary results
+
 90 runs = six fields × three noise levels × five seeds. Representative medians:
 
 | Generator | Noise SD | Recovered p (power candidate) | Selected model test NRMSE | Power selections / 5 | Central warnings / 5 |
@@ -40,6 +43,7 @@ Six unit tests passed (exact power and softening recovery, tangential negative c
 In the softened clean case the softened fit recovers epsilon=0.65; a power exponent of ~1.265 is an approximation, not the true law. In the noncentral clean case the recovered radial exponent looks Newtonian although the full vector law is wrong; vector residual detects the omission. At noise .01, fixed Newtonian baseline has median test NRMSE .009554, better than the selected candidate's .013126. The flexible power candidate alone has median .143360. A correctly constrained baseline can beat discovery. The warning also falsely flags true central cases at larger noise.
 
 ## GRA-007 exploratory derivative-window sensitivity
+
 120 runs (two fields × three noise levels × four windows × five seeds; 30 window=5 runs repeat conditions from GRA-006, so not 120 independent confirmations). Window is half-width in integration steps. Compare power-family predictions, not selected-family predictions:
 
 | Window | Newton p (noise .01) | Newton test NRMSE | True central false warnings / 5 | Noncentral warnings / 5 (noise .01) |
@@ -52,9 +56,11 @@ In the softened clean case the softened fit recovers epsilon=0.65; a power expon
 The wider window reduces derivative noise but increases finite-window bias in clean data: Newtonian power-model test NRMSE rises from .0000091 (window 1) to .005679 (window 30). We explored held-out metrics, so **this sweep cannot serve as confirmatory tuning**. Choose a window on training/validation only and evaluate new seeds/systems before claiming improvement generalizes. Central warning threshold requires calibration against noise distributions and independent data.
 
 ## Identifiability proof
+
 For a test particle in a fixed Newtonian central field, a(x) = -G M x / |x|^3. If c>0, replacing G by cG and M by M/c leaves a(x) exactly unchanged at every nonzero x. For the same initial state the equation of motion is identical. Thus a trajectory alone in this model cannot separately identify G and M; it may identify their product (with adequate observations). A unit test checks this algebraic invariance numerically. This is not a novel mathematical result.
 
 ## R&D learning notes and prior art
+
 - [Lemos et al. 2023](https://doi.org/10.1088/2632-2153/acfa63): graph-based rediscovery of Newtonian force from ephemerides. Our test is deliberately simpler: fixed central origin, synthetic trajectories, candidate families rather than graph network.
 - [Schmidt & Lipson 2009](https://doi.org/10.1126/science.1165893): automated equation discovery from observations. Compare with unconstrained search after this baseline.
 - [Brunton et al. 2016](https://doi.org/10.1073/pnas.1517384113): sparse recovery from candidate dynamics; supports comparison against candidate-library approaches.
@@ -62,5 +68,6 @@ For a test particle in a fixed Newtonian central field, a(x) = -G M x / |x|^3. I
 - [SRBench](https://arxiv.org/abs/2107.14351): recovery and predictive error should be compared separately against baselines.
 - [PhySO](https://physo.readthedocs.io/en/stable/r_features.html): dimensional constraints can reduce candidate space but are assumptions. Our nondimensionalized benchmark does not test units-aware discovery.
 
-## Limitations and next gate
-Known origin, 2D synthetic fields, restricted candidate families, idealized IID measurement noise, fixed integration scheme, no full multi-body inference, no independent validation or observational replication. Candidate exponents are not arbitrary expressions; no PySR or neural networks were executed. The true softened parameter was on the candidate grid. NRMSE can look good for an approximate family; algebraic recovery and predictive error are separate. No calibrated confidence intervals or hypothesis tests. Work next on weak/integral estimators, blind additional force families, fresh seeds, coordinate and unit changes, trajectory rollout, and comparison with PySR/PySINDy. Only then attempt an explicitly qualified ephemeris benchmark.
+## Limits
+
+The experiment assumes a known origin, two dimensions, independent noise and a fixed integrator. It does not estimate confidence intervals or predict complete trajectories. [Follow-up tests](../pattern_discovery/) vary the estimator, seeds and integrator.

@@ -1,11 +1,11 @@
 # GRA-022–025: finite identifiability and measurement design
 
-2026-12-28. Four reproducible studies with exact finite bounds, an algebraic argument, and synthetic stochastic comparisons. No new theorem or physical law claimed. Python 3.10+ standard library only.
+These four studies separate exact identification from accuracy under noise. Run with Python 3.10 or later using the standard library.
 
     python studies.py
     python -m unittest -v
 
-Seven new control tests passed. All tables are committed except the large per-checkpoint calibration_runs.csv, which the script regenerates. No external data, services or packages required.
+The script regenerates the individual calibration trials. See the [summary](calibration_summary.csv).
 
 ## GRA-022 — Exact adaptive and fixed measurement complexity
 
@@ -47,7 +47,4 @@ At n=7 and p=.1, best-distance distinct design d=3 yields 14.96944% error, repea
 
 After 12 discovery queries, biased-bits adaptive assumed 66.83% accuracy / 1.7733 bits log loss vs random assumed 65% / 1.5183 bits. Unlike earlier GRA-018 the adaptive accuracy reversal does not replicate on these fresh seeds, although the worse log loss does. Calibrated (16/query) 89.5% / .4531 bits, oracle 91.67% / .2934 bits. Heterogeneous adaptive assumed 72.17%, calibrated (16/query) 85.17%, oracle 92.67%. Matched assumed adaptive 98%, calibrated (16/query) 96.83%, showing added estimation error when assumptions already correct.
 
-Not a cost-equivalent comparison: calibration may cost much more than discovery itself. It could be amortized across multiple targets only if rates remain stable; 176 calibration tests + 12 discovery queries per target is no more costly than 24 uncalibrated queries per target starting at 15 targets. This arithmetic does not establish a performance advantage at equal cost. Next study should predefine total budgets, repeated targets, unknown-answer calibration, and drift; do not optimize from these same outcomes. Oracle is unattainable without knowledge of rates.
-
-## Transfer and limits
-Identification requires a hypothesis class, permissible observations, noise model, and operational definition of equivalence. The mathematical results concern finite artificial systems. Reused graph and binary query families are related to earlier Gravity tasks, not independent physical validation. Transfer the methods, not conclusions, to the separate CodexAtlas, OtherMinds and animal evolution projects.
+Known-answer calibration used 176 additional tests. [GRA-028](../question_selection/) counts those measurements against a fixed budget. The graph and query families overlap earlier experiments.
