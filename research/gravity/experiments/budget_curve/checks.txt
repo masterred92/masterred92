@@ -1,0 +1,12 @@
+leaf states 20 34
+leaf states 28 39
+single 2 [(5, 5)]
+unary 2 [(3, 3)]
+pair 4 [(7, 7)]
+cycle 4 [(6, 6)]
+bad cycle 4 [(7, 8)]
+triangle 8 [(9, 9)]
+square 16 [(12, 12)]
+star 16 [(13, 13)]
+path 16 [(13, 13)]
+triple plus leaf 16 [(13, 13)]

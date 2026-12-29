@@ -1,0 +1,12 @@
+Type | common | other | BBB-trained | repeated pair   (G,W)
+AAA (10, 10) (10, 10) (11, 12) (12, 12)
+AAB (10, 10) (10, 10) (11, 12) (11, 12)
+ABA (10, 10) (10, 10) (10, 10) (12, 12)
+ABB (10, 10) (10, 10) (10, 10) (11, 12)
+BAA (10, 10) (10, 10) (11, 12) (11, 12)
+BAB (10, 10) (10, 10) (11, 12) (11, 12)
+BBA (10, 10) (10, 10) (10, 10) (11, 12)
+BBB (10, 10) (10, 10) (10, 10) (11, 12)
+blocks first errors 0 checks 126 max 6
+reviews first errors 0 checks 216 max 6
+early review errors 45 checks 126 max 6

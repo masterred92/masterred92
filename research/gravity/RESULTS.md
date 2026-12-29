@@ -1,5 +1,9 @@
 # Research log
 
+## GRA-P1–P6 — Joint questions
+
+[Pair tests](experiments/pair_tests/) give depth seven with one new binary question. [Overlapping tests](experiments/triple_tests/) give ten for triples with two additions. Repeating the pair mask fails. For k factors and r extra tests involving at most two factors each, minimum optimal depth is 4k−r through floor(2k/3) additions. Includes a separate six-flag routing control. Internal proofs and finite certificates, external review pending.
+
 ## GRA-001 — Graph invariant counterexample calibration
 
 **Do vertex degrees and triangle count determine diameter?** No. On vertices 0–5, use each two-digit pair below as an undirected edge. Both graphs have degrees (1, 1, 2, 2, 3, 3) and zero triangles.

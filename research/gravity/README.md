@@ -4,6 +4,10 @@
 
 Consider eight objects and five available yes/no tests. The most balanced first test splits the objects into groups of three and five. On the five-object branch every remaining test can isolate only one object. That makes five questions in the worst case. A less balanced first test guarantees an answer in four.
 
+## Joint questions and greedy search
+
+- [Pairs (P1–P3)](experiments/pair_tests/) and [triples (P4–P6)](experiments/triple_tests/) give sharp depth bounds, reproducible counterexamples and a synthetic governance routing exercise.
+
 ## Start here
 
 Run the [eight-object example and proof](experiments/minimal_greedy/) from the repository root with Python 3.12. The verifier checks the proposed tree on every object.
