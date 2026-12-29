@@ -109,6 +109,10 @@
 - Exact small decision problem shows no advantage for joint selection. Across 166,050 larger policy evaluations, rankings depend on budget. At prior .5 and cap 48 joint information decides all 1,054 in-scope languages correctly but falsely accepts 77 of 791 larger outsider draws.
 - [Study, proofs, sources, tables and reproduction](experiments/question_discovery/). Noiseless finite model. External replication and novelty assessment pending.
 
+## GRA-041–043 — Testing unanimous predictions
+
+Eight audit designs on 7,415 screened outsiders from 36,000 fresh draws. Greedy coverage beats repeated popularity in all nine clean batches at one required contradiction, loses in all nine at two. Two-hit local search leads all nine at threshold two for all three simulated noise levels. All methods tie for uniformly placed single exceptions. [Proofs, code and limitations](experiments/unanimous_audits/).
+
 ## Candidate studies — not verified novel opportunities
 
 | ID | Question | Proposed test |
