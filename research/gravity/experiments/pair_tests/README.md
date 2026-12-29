@@ -60,10 +60,8 @@ Run here with Python 3.12 and a C++17 compiler supporting the population count b
 
 Compare with [Python output](results.txt) and [C++ output](audit.txt). Python reports baseline, table, balanced XOR and two-element XOR in that order. The set recursion checks the table separately from the mask solver. The seed reproduces the preliminary search. The compressed table is verified directly. All checks are internal.
 
-## Context and priority
+## Related work
 
 [Jain, Klauck and Santha](https://arxiv.org/abs/1004.0105) study direct sums in decision tree complexity. [Nowak](https://arxiv.org/abs/0910.4397) studies generalized binary search. Adding a joint test changes the allowed queries. Neither reference is offered as a proof of the table or evidence of novelty.
 
-1. **Highest priority, high impact and tractability, exact baseline.** Resolved in [the triple study](../triple_tests/). For three factors with two overlapping pair tests, can W = O ≤ 10? Disjoint blocks give 11. A nine-step tree requires a balanced root. Search small label tables first, then seek a structural obstruction. Failure in a restricted class cannot rule out all tables.
-2. **High impact, moderate tractability, limited evidence.** Charge extra for joint tests and reoptimise worst-case cost. The seven-step construction costs six plus the joint price, so its worst cost beats the old optimum only below price two. This does not characterise every strategy.
-3. **Moderate impact, high tractability, single implementation.** Independently reproduce the two-row counts using a different representation and explain the AB/BA asymmetry by hand.
+[The triple study](../triple_tests/) shows how overlapping tests reduce the depth from eleven to ten. The seven-step pair construction costs six plus the joint test price. It improves on the original eight-step optimum only when the joint test costs less than two. This comparison leaves the optimal policy at other prices open.

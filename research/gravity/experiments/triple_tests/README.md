@@ -40,7 +40,7 @@ Across all 64 equally weighted assignments, checking blockers first took 126 che
 
 **Optimality under this distribution.** Every correct policy needs one blocker check and a second if the first is negative. Under independent fair flags that averages 1.5. On the quarter of cases with no blockers, review checks cost at least 1 + 1/2 + 1/4 + 1/8 in expectation by independence until the first positive. The resulting lower bound is 126/64 and is attained. A full record of all triggered reasons requires all six checks in this model. No operational savings or empirical frequencies are inferred.
 
-## Reproduction and next questions
+## Reproduction
 
 Run with Python 3.12, standard library only.
 
@@ -53,6 +53,16 @@ Run with Python 3.12, standard library only.
 
 The optional seeded heuristic targets AAA, BAB and BBB separately. It restricts attention to designs where joint tests beat local ones at the first two levels. Its loss counts unresolved objects after ten questions under adverse ties, with a penalty for failing the filter. The set verifier has no such restriction. [Expected output](results.txt) contains the exact checks. See [search.py](search.py) for the mutation schedule.
 
-1. **Highest mathematical priority, high impact and moderate tractability.** Can three pair tests on four factors achieve W = 13? The lower bound is 13. Two disjoint pairs give 14. A successful construction extends the budget result by block composition. Examine stars and paths separately.
-2. **Highest practical priority, readily testable.** Compare evidence ordering on held-out synthetic scenarios with unequal acquisition costs and correlated flags. Require identical status and a separate full audit. Measure delays and missing reasons before any deployment claim.
-3. **High evidence, lower urgency.** Independently reproduce the pair study's two-row counts and seek a structural explanation for the orientation asymmetry.
+## Four factors and unequal costs
+
+The [budget checks](../budget_curve/checks.txt) settle the four-factor example. With three extra pair tests, both the star and the path achieve worst-case greedy depth 13 for all 16 ordered A/B combinations, including the least favourable tie choices. The lower bound in P5 gives 4 × 4 − 3 = 13. This is a finite check for the specific [test masks](../budget_curve/verify.py).
+
+The separate [routing comparison](../budget_curve/routing.txt) assigns unequal costs to the six flags. A policy optimised for the aligned scenario costs 13.59 on average there and 21.62 under reversed correlations. Checking blockers first costs 15.98 in both. These are exact expectations under specified synthetic distributions, rounded here to two decimals.
+
+Run these commands from this directory to compare both outputs with the saved records.
+
+    cd ../budget_curve
+    python verify.py > observed.txt
+    diff -u checks.txt observed.txt
+    python routing.py > observed-routing.txt
+    diff -u routing.txt observed-routing.txt
