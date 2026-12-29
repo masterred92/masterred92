@@ -1,12 +1,10 @@
 # Black-box discovery: exact identification, falsification and noisy evidence
 
-GRA-033–036, exploratory batch, 2026-12-28. Synthetic resettable deterministic automata, not evidence for a new physical law or a universal discovery method. Novelty is unestablished. The goal is to test methods with ground truth and make the limits of an inference explicit.
+GRA-033–036 · [Identification costs](summary.csv) · [Out-of-model tests](ood_summary.csv) · [Noisy trials](noise_summary.csv)
 
 ## Model and questions
 
 A complete binary-input DFA has a fixed initial state 0, two outgoing transitions per state, and one binary acceptance flag per state. A query resets to 0, applies a finite input word, and returns the final acceptance bit. An unknown language is the set of accepted words. Different transition diagrams can realize the same language: identification of observable behavior is not identification of the underlying physical implementation.
-
-Priorities (qualitative, not measured scores): (1) detect misspecification (high impact, high tractability, strong exact evidence); (2) measurement-efficient identification (high/high/strong); (3) calibrated inference under noise (high/medium/moderate synthetic evidence); (4) extend to unknown state counts and costs (high/medium/limited evidence). The batch connects to GRA-022–032 and the earlier extrapolation and calibration failures.
 
 ### GRA-033 — Exhaustive behavior catalog and sharp horizon
 
@@ -37,18 +35,19 @@ Draw 3,000 labeled four-state machines with replacement from a seeded uniform tr
 At true flip .15 and 32 observations, matched adaptive accuracy 254/300, random 149/300, mismatch 253/300; matched accepted 181 with 0 errors, mismatch accepted 271 with 24 errors (8.86%). At 16, mismatch accepts 144 with 57 errors (39.58%). Matched accepts only two with zero errors at 16; abstention trades coverage for risk. These counts do not imply perfect calibration or zero population error. Accuracy alone conceals risk; log loss also worsens on mismatch. This is a synthetic replication of the broader noise-mismatch lesson, not a novel theorem.
 
 ## Reproduction
+
 Python 3.12 tested; NumPy 2.3.5 used for stress.py only.
 ```sh
 python benchmark.py
-OPENBLAS_NUM_THREADS=1 python stress.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python stress.py
 python -m unittest -v
 ```
-Six controls include the sharp-horizon witness, product equivalence check, exact small minimax, full-catalog greedy optimality, and open-world negative control. Scripts write the full run CSVs locally; checked-in compact summaries and witnesses are sufficient to verify expected outputs. No claims of external replication, preregistration, or formal proof assistant verification. All benchmark design and analysis were AI-assisted; methods and results should be externally audited.
+The full run tables are generated locally. The checked-in noise summary uses the single-thread command above. In a rerun, the older CSV disagreed with the counts in the text. Two runs with Python 3.12 and NumPy 2.3.5 reproduced the text. Floating-point near-ties can change predictions across environments.
 
-## References and extensions
+## References
 
 - Dana Angluin, Learning regular sets from queries and counterexamples, Information and Computation 75(2), 1987, DOI: [10.1016/0890-5401(87)90052-6](https://doi.org/10.1016/0890-5401%2887%2990052-6). L* assumes membership and equivalence/counterexample queries; our bounded membership-only catalog is not L* and is not a scalable substitute.
 - Dana Angluin, Queries and Concept Learning, Machine Learning 2, 1988, DOI: [10.1007/BF00116828](https://doi.org/10.1007/BF00116828).
 - [REA Lab](https://github.com/pablodiazjorge/rea-lab) — benchmarking inspiration, not a mathematical comparator. No REA software executed.
 
-Highest-value next experiment: design an equal-symbol-budget joint identification/falsification policy, with a candidate class and a declared larger adversarial audit class. Compare adaptive-only, fixed audit reservation, and joint selection against an exact small minimax Pareto frontier; vary misspecification prior, noise and audit horizon. Test whether the policy can keep coverage while reducing false acceptance on held-out larger models. Reject any universal claim on unrestricted state counts (impossibility above). Then compare against a genuine active automata learning baseline with equivalence oracle costs explicitly accounted for.
+[The next study](../question_discovery/) compares identification and falsification under a common symbol budget.

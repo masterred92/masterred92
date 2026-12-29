@@ -1,4 +1,4 @@
-# The mathematics of discovery | Which questions can verify an explanation?
+# How much does it cost to verify a candidate?
 
 [Previous black-box study](../black_box_discovery/) found a structural failure. A procedure asking only questions that split its remaining hypotheses must always end with a candidate, even if every original hypothesis was wrong. This batch studies how much it costs to check that candidate and how to allocate a limited budget. All examples use synthetic, noiseless, resettable binary finite automata (DFAs), with a final yes/no answer per word. Cost is one reset plus one unit per input symbol. We identify observable languages. Internal implementations may be indistinguishable.
 
@@ -58,10 +58,8 @@ Run from this directory with Python 3.12. The first two scripts use the standard
 
 Signature bit i is acceptance of the ith word in length then lexicographic order starting at zero. The shared short ID retains the first 15 bits. Verification reads the generated tables and checks every witness, solver objective, outcome accounting and in-scope error counts. No external replication or machine-checked proof yet.
 
-## Context and research priorities
+## Related work
 
 Related foundations include [Chow on bounded-state conformance testing](https://doi.org/10.1109/TSE.1978.231496), [Angluin on learning from queries](https://doi.org/10.1016/0890-5401%2887%2990052-6) and [Golovin, Krause and Ray on equivalence class determination](https://arxiv.org/abs/1010.3091). The project applies these ideas under its own costs and stopping rules. None of the results claims historical novelty.
 
-1. High impact, strong direct evidence, moderate tractability. Test whether reserving budget for questions that all surviving models agree on reduces false acceptance at matched candidate coverage. Use fresh larger machines and report rejections, errors and abstentions separately.
-2. High mathematical value, exact evidence, moderate tractability. Bound the longest useful word for nonconstant languages. A certificate of cost C already excludes words costing more than C from a cheaper solution. Tighten this weak bound with mandatory-query costs and search beyond five.
-3. High practical impact, weaker evidence, lower tractability. Repeat with uncertain flip rates after establishing noiseless baselines. A single conflicting answer no longer logically excludes a rival.
+[GRA-041–043](../unanimous_audits/) tests questions whose answers are already certain inside the candidate model. The longest useful input beyond the tested horizons remains unresolved.

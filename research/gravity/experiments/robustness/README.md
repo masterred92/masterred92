@@ -1,6 +1,6 @@
 # GRA-014/015: robustness, uncertainty, and extrapolation ambiguity
 
-Completed 2026-12-27. Synthetic exploratory stress test, not independent experimental physics or a novelty claim.
+The interval missed nearly two-thirds of observed labels after the measurement setting changed. [Coverage table](interval_summary.csv) · [Acceptance rules](gate_summary.csv)
 
 ## Reproduce
 
@@ -54,9 +54,8 @@ Even bounding discrepancies across an entire training interval need not constrai
 
 These examples do not establish that such polynomial perturbations are physically plausible. They establish why extrapolation needs independently justified constraints on admissible models, not simply fit quality.
 
-## Limitations and next steps
+## Limitations
 
 - New random samples but reused fixture families, one synthetic shift geometry and one bias model. No real gravitational observations or external replication.
 - Shifted-label validation costs additional observations; it does not guarantee accuracy farther out. Four bootstrap fits are a limited diagnostic and use unlabeled final-domain inputs.
 - Fixed thresholds and an oracle failure definition are experiment choices, not universal standards. Paired comparisons are descriptive.
-- Next: independently specified fixture families, gradients of distribution shift, multiple independent instrument responses, physical constraints and negative controls. Register thresholds before running fresh tests; assess error versus abstention and measurement cost. Do not treat fitted equations as discovered laws.

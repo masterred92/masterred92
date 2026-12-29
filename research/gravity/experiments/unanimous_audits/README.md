@@ -40,12 +40,13 @@ Assume independent flips on audit observations only, with rate e in {0, .05, .15
 
 **Counterexample to universal superiority.** Flip the proposed language at exactly one uniformly chosen word from the 120-word menu. The resulting language is regular by closure under finite changes. Any four distinct fixed queries catch exactly 4/120 of these clean cases at threshold one and none at threshold two. We checked all 3,120 proposal/exception pairs. Even adaptive selection cannot improve the one-hit probability with four probes, since before the first contradiction it follows the same all-agreement path, covering at most four exception locations. The construction shows why the structure of errors matters.
 
-## Reproduction and priorities
+## Reproduce
 
-Run 'python audit.py' then 'python check.py' here, with Python 3.12 and the sibling question_discovery/study.py. Standard library only. In results.csv, d0 through d4 give counts by true contradictions (expected counts for random). The valid group measures false rejection. The proxy group is used in design. The single group is the counterexample. The n-prefixed rows are the fresh evaluation. The checker prints pooled percentages and per-batch comparisons.
+Use Python 3.12 with the adjacent [study module](../question_discovery/study.py). Both commands use the standard library.
 
-1. Highest priority, tractable with direct evidence. Compare independent flips with persistent errors shared across repeats at the same false rejection limit. Measure how often the ranking reverses.
-2. High impact, moderate tractability. Test genuinely multi-candidate unanimity before identification is complete. Include the opportunity cost of giving up a discriminating question.
-3. Broader but weaker evidence. Replicate in other rule families under fresh sampling and an uncertain initial screen. Study when a proxy distribution predicts useful audits.
+    python audit.py
+    python check.py
 
-All mathematical arguments here are self-contained. No historical novelty claim. The project builds on the bounded-state and active-learning references in the preceding study.
+In [results.csv](results.csv), d0 through d4 count true contradictions, with expected counts for random selection. The valid group measures false rejection, proxy guides design and single is the counterexample. Rows beginning with n contain fresh evaluation draws.
+
+**Open question.** Does the ranking survive when repeated answers share the same error? Compare detection rates at matched false rejection rates. The independent-flip calculation above cannot settle this.
