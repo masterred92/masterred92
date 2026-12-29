@@ -17,6 +17,7 @@ Gravity is a public, early-stage research and learning project exploring mathema
 - [Minimal strict greedy trap](experiments/minimal_greedy/) — proof and verified eight-object, five-question counterexample (GRA-029); originality unestablished.
 - [Complete minimal greedy classification](experiments/greedy_classification/) — two equivalence classes, exact lookahead certificate and additive product gaps (GRA-030–032); novelty unestablished.
 - [Black-box discovery benchmark](experiments/black_box_discovery/) — exhaustive finite-state identification, sharp audit horizon, open-world false acceptance and noisy inference (GRA-033–036).
+- [The mathematics of discovery](experiments/question_discovery/) — which questions verify an explanation most cheaply? Exact audits, longer-input counterexamples and failures under model shift (GRA-037–040).
 - [Research log](RESULTS.md) — reproducible results, evidence status and candidate work.
 - [License](LICENSE) — applies only to original code and documentation in this Gravity directory; referenced works retain their own terms.
 
