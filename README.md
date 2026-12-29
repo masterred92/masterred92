@@ -4,7 +4,9 @@
 
 **Play smarter. Know more.**
 
-I'm Kenny, an independent developer building tools for World of Warcraft: Forever. I also publish mathematical experiments, scenario models and GBA decompilation study guides.
+[Explore the addons](https://masterred92.github.io/) · [Plan a craft](https://masterred92.github.io/professions/) · [Sponsor MasterRed](https://github.com/sponsors/masterred92)
+
+I'm MasterRed, an independent developer building tools for World of Warcraft: Forever. I also publish mathematical experiments, scenario models and GBA decompilation study guides.
 
 Explore 32 addons across Hardcore survival, class and combat, economy and crafting, and raid and quality-of-life tools. The collection has 12.6K+ CurseForge downloads.
 
